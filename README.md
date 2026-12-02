@@ -48,7 +48,7 @@ You need two things: a Search Console export and the text of your pages.
 
 The normal Search Console downloads give you queries or pages, never both on one row. This tool needs the query and the page together, with `clicks`, `impressions` and `position`. Three ways to get that:
 
-1. **Looker Studio.** Connect the Search Console data source (site impression table), make a table with the dimensions Query and Landing page and the metrics Clicks, Impressions and Average position, and export it as CSV.
+1. **Data Studio (formerly Looker Studio).** Connect the Search Console data source and choose the **URL Impression** table (the Site Impression table has no page column), make a table with the dimensions Query and Landing Page and the metrics Clicks, Impressions and Average position, and export it as CSV.
 2. **Google Sheets add-on or the API.** Any tool that calls the Search Analytics API with the dimensions `query` and `page` gives you the same table.
 3. **Your own script** against the Search Analytics API, with the dimensions `query` and `page`, saved as CSV.
 
