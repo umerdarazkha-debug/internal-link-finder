@@ -1,0 +1,248 @@
+target_url,row_kind,anchor,type,existing,new,total,share_pct,target_range,status
+https://www.example.com/green-tea/,anchor,green tea,exact,2,0,2,40.0,,
+https://www.example.com/green-tea/,anchor,all green teas,partial,1,0,1,20.0,,
+https://www.example.com/green-tea/,anchor,green teas,exact,1,0,1,20.0,,
+https://www.example.com/green-tea/,anchor,our green tea range,partial,1,0,1,20.0,,
+https://www.example.com/green-tea/,type_summary,,exact,3,0,3,60.0,10-25%,over
+https://www.example.com/green-tea/,type_summary,,partial,2,0,2,40.0,30-45%,ok
+https://www.example.com/green-tea/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/green-tea/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/green-tea/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/green-tea/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/herbal-tea/,anchor,herbal tea,exact,4,0,4,66.7,,
+https://www.example.com/herbal-tea/,anchor,herbal alternative,other,1,0,1,16.7,,
+https://www.example.com/herbal-tea/,anchor,herbal blends,other,1,0,1,16.7,,
+https://www.example.com/herbal-tea/,type_summary,,exact,4,0,4,66.7,10-25%,over
+https://www.example.com/herbal-tea/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/herbal-tea/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/herbal-tea/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/herbal-tea/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/herbal-tea/,type_summary,,other,2,0,2,33.3,,info
+https://www.example.com/oolong-tea/,anchor,oolong tea,exact,3,0,3,60.0,,
+https://www.example.com/oolong-tea/,anchor,oolongs,other,1,0,1,20.0,,
+https://www.example.com/oolong-tea/,anchor,our oolong tea selection,partial,1,0,1,20.0,,
+https://www.example.com/oolong-tea/,type_summary,,exact,3,0,3,60.0,10-25%,over
+https://www.example.com/oolong-tea/,type_summary,,partial,1,0,1,20.0,30-45%,under
+https://www.example.com/oolong-tea/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/oolong-tea/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/oolong-tea/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/oolong-tea/,type_summary,,other,1,0,1,20.0,,info
+https://www.example.com/teaware/,anchor,teaware,exact,2,0,2,33.3,,
+https://www.example.com/teaware/,anchor,our full range,other,1,0,1,16.7,,
+https://www.example.com/teaware/,anchor,tea set,partial,0,1,1,16.7,,
+https://www.example.com/teaware/,anchor,teaware range,partial,1,0,1,16.7,,
+https://www.example.com/teaware/,anchor,the full shop range,other,1,0,1,16.7,,
+https://www.example.com/teaware/,type_summary,,exact,2,0,2,33.3,10-25%,over
+https://www.example.com/teaware/,type_summary,,partial,1,1,2,33.3,30-45%,ok
+https://www.example.com/teaware/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/teaware/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/teaware/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/teaware/,type_summary,,other,2,0,2,33.3,,info
+https://www.example.com/matcha/,anchor,all our matcha,title,1,0,1,14.3,,
+https://www.example.com/matcha/,anchor,matcha green tea powder,partial,1,0,1,14.3,,
+https://www.example.com/matcha/,anchor,matcha guide,title,1,0,1,14.3,,
+https://www.example.com/matcha/,anchor,matcha powder,exact,1,0,1,14.3,,
+https://www.example.com/matcha/,anchor,matcha powder range,partial,1,0,1,14.3,,
+https://www.example.com/matcha/,anchor,more matcha ideas,title,1,0,1,14.3,,
+https://www.example.com/matcha/,anchor,our matcha range,title,1,0,1,14.3,,
+https://www.example.com/matcha/,type_summary,,exact,1,0,1,14.3,10-25%,ok
+https://www.example.com/matcha/,type_summary,,partial,2,0,2,28.6,30-45%,under
+https://www.example.com/matcha/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/matcha/,type_summary,,title_branded,4,0,4,57.1,5-15%,over
+https://www.example.com/matcha/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/matcha/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/chamomile-guide/,anchor,chamomile,other,1,0,1,100.0,,
+https://www.example.com/blog/chamomile-guide/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/blog/chamomile-guide/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/chamomile-guide/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/chamomile-guide/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/chamomile-guide/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/chamomile-guide/,type_summary,,other,1,0,1,100.0,,info
+https://www.example.com/blog/green-tea-benefits/,anchor,green tea benefits,exact,1,0,1,50.0,,
+https://www.example.com/blog/green-tea-benefits/,anchor,tea benefits,partial,0,1,1,50.0,,
+https://www.example.com/blog/green-tea-benefits/,type_summary,,exact,1,0,1,50.0,10-25%,over
+https://www.example.com/blog/green-tea-benefits/,type_summary,,partial,0,1,1,50.0,30-45%,over
+https://www.example.com/blog/green-tea-benefits/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/green-tea-benefits/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/green-tea-benefits/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/green-tea-benefits/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/matcha-latte-recipe/,anchor,latte recipe,partial,0,1,1,50.0,,
+https://www.example.com/blog/matcha-latte-recipe/,anchor,matcha latte recipe,exact,1,0,1,50.0,,
+https://www.example.com/blog/matcha-latte-recipe/,type_summary,,exact,1,0,1,50.0,10-25%,over
+https://www.example.com/blog/matcha-latte-recipe/,type_summary,,partial,0,1,1,50.0,30-45%,over
+https://www.example.com/blog/matcha-latte-recipe/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/matcha-latte-recipe/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/matcha-latte-recipe/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/matcha-latte-recipe/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/gaiwan-how-to-use/,anchor,gaiwan,exact,2,0,2,66.7,,
+https://www.example.com/blog/gaiwan-how-to-use/,anchor,gaiwan guide,partial,1,0,1,33.3,,
+https://www.example.com/blog/gaiwan-how-to-use/,type_summary,,exact,2,0,2,66.7,10-25%,over
+https://www.example.com/blog/gaiwan-how-to-use/,type_summary,,partial,1,0,1,33.3,30-45%,ok
+https://www.example.com/blog/gaiwan-how-to-use/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/gaiwan-how-to-use/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/gaiwan-how-to-use/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/gaiwan-how-to-use/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/peppermint-tea/,anchor,peppermint tea,exact,0,1,1,100.0,,
+https://www.example.com/blog/peppermint-tea/,type_summary,,exact,0,1,1,100.0,10-25%,over
+https://www.example.com/blog/peppermint-tea/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/peppermint-tea/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/peppermint-tea/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/peppermint-tea/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/peppermint-tea/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/how-to-make-matcha/,anchor,how to make matcha,exact,2,0,2,66.7,,
+https://www.example.com/blog/how-to-make-matcha/,anchor,our step by step guide,other,1,0,1,33.3,,
+https://www.example.com/blog/how-to-make-matcha/,type_summary,,exact,2,0,2,66.7,10-25%,over
+https://www.example.com/blog/how-to-make-matcha/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/how-to-make-matcha/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/how-to-make-matcha/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/how-to-make-matcha/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/how-to-make-matcha/,type_summary,,other,1,0,1,33.3,,info
+https://www.example.com/blog/sencha-guide/,anchor,sencha,other,3,0,3,75.0,,
+https://www.example.com/blog/sencha-guide/,anchor,sencha tea,exact,0,1,1,25.0,,
+https://www.example.com/blog/sencha-guide/,type_summary,,exact,0,1,1,25.0,10-25%,ok
+https://www.example.com/blog/sencha-guide/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/sencha-guide/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/sencha-guide/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/sencha-guide/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/sencha-guide/,type_summary,,other,3,0,3,75.0,,info
+https://www.example.com/blog/yixing-teapot-guide/,anchor,yixing teapots,exact,1,0,1,100.0,,
+https://www.example.com/blog/yixing-teapot-guide/,type_summary,,exact,1,0,1,100.0,10-25%,over
+https://www.example.com/blog/yixing-teapot-guide/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/yixing-teapot-guide/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/yixing-teapot-guide/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/yixing-teapot-guide/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/yixing-teapot-guide/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/rooibos-guide/,anchor,rooibos,other,2,0,2,100.0,,
+https://www.example.com/blog/rooibos-guide/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/blog/rooibos-guide/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/rooibos-guide/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/rooibos-guide/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/rooibos-guide/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/rooibos-guide/,type_summary,,other,2,0,2,100.0,,info
+https://www.example.com/blog/green-tea-brewing-temperature/,anchor,brewing temperature,title,1,0,1,33.3,,
+https://www.example.com/blog/green-tea-brewing-temperature/,anchor,green tea brewing temperature,exact,0,1,1,33.3,,
+https://www.example.com/blog/green-tea-brewing-temperature/,anchor,tea brewing temperature,partial,0,1,1,33.3,,
+https://www.example.com/blog/green-tea-brewing-temperature/,type_summary,,exact,0,1,1,33.3,10-25%,over
+https://www.example.com/blog/green-tea-brewing-temperature/,type_summary,,partial,0,1,1,33.3,30-45%,ok
+https://www.example.com/blog/green-tea-brewing-temperature/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/green-tea-brewing-temperature/,type_summary,,title_branded,1,0,1,33.3,5-15%,over
+https://www.example.com/blog/green-tea-brewing-temperature/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/green-tea-brewing-temperature/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/kyusu-teapot-guide/,anchor,kyusu,other,2,0,2,100.0,,
+https://www.example.com/blog/kyusu-teapot-guide/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/blog/kyusu-teapot-guide/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/kyusu-teapot-guide/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/kyusu-teapot-guide/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/kyusu-teapot-guide/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/kyusu-teapot-guide/,type_summary,,other,2,0,2,100.0,,info
+https://www.example.com/blog/caffeine-free-tea/,anchor,caffeine free,partial,0,1,1,50.0,,
+https://www.example.com/blog/caffeine-free-tea/,anchor,caffeine free tea,exact,1,0,1,50.0,,
+https://www.example.com/blog/caffeine-free-tea/,type_summary,,exact,1,0,1,50.0,10-25%,over
+https://www.example.com/blog/caffeine-free-tea/,type_summary,,partial,0,1,1,50.0,30-45%,over
+https://www.example.com/blog/caffeine-free-tea/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/caffeine-free-tea/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/caffeine-free-tea/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/caffeine-free-tea/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/tieguanyin-guide/,anchor,tieguanyin,other,2,0,2,66.7,,
+https://www.example.com/blog/tieguanyin-guide/,anchor,tieguanyin tea,exact,0,1,1,33.3,,
+https://www.example.com/blog/tieguanyin-guide/,type_summary,,exact,0,1,1,33.3,10-25%,over
+https://www.example.com/blog/tieguanyin-guide/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/tieguanyin-guide/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/tieguanyin-guide/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/tieguanyin-guide/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/tieguanyin-guide/,type_summary,,other,2,0,2,66.7,,info
+https://www.example.com/blog/matcha-caffeine/,anchor,how much caffeine in matcha,exact,0,1,1,33.3,,
+https://www.example.com/blog/matcha-caffeine/,anchor,how much caffeine is in matcha,title,1,0,1,33.3,,
+https://www.example.com/blog/matcha-caffeine/,anchor,our caffeine guide,other,1,0,1,33.3,,
+https://www.example.com/blog/matcha-caffeine/,type_summary,,exact,0,1,1,33.3,10-25%,over
+https://www.example.com/blog/matcha-caffeine/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/matcha-caffeine/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/matcha-caffeine/,type_summary,,title_branded,1,0,1,33.3,5-15%,over
+https://www.example.com/blog/matcha-caffeine/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/matcha-caffeine/,type_summary,,other,1,0,1,33.3,,info
+https://www.example.com/blog/gongfu-brewing-oolong/,anchor,gongfu cha oolong,partial,0,1,1,33.3,,
+https://www.example.com/blog/gongfu-brewing-oolong/,anchor,gongfu method,other,1,0,1,33.3,,
+https://www.example.com/blog/gongfu-brewing-oolong/,anchor,how to brew oolong tea,exact,0,1,1,33.3,,
+https://www.example.com/blog/gongfu-brewing-oolong/,type_summary,,exact,0,1,1,33.3,10-25%,over
+https://www.example.com/blog/gongfu-brewing-oolong/,type_summary,,partial,0,1,1,33.3,30-45%,ok
+https://www.example.com/blog/gongfu-brewing-oolong/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/gongfu-brewing-oolong/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/gongfu-brewing-oolong/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/gongfu-brewing-oolong/,type_summary,,other,1,0,1,33.3,,info
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,anchor,ceremonial grade matcha,exact,0,1,1,33.3,,
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,anchor,Ceremonial vs Culinary Matcha,partial,1,0,1,33.3,,
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,anchor,ceremonial vs culinary matcha: the difference,title,1,0,1,33.3,,
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,type_summary,,exact,0,1,1,33.3,10-25%,over
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,type_summary,,partial,1,0,1,33.3,30-45%,ok
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,type_summary,,title_branded,1,0,1,33.3,5-15%,over
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/matcha-whisk-guide/,anchor,bamboo whisk,related,1,0,1,33.3,,
+https://www.example.com/blog/matcha-whisk-guide/,anchor,bamboo whisk guide,other,1,0,1,33.3,,
+https://www.example.com/blog/matcha-whisk-guide/,anchor,matcha whisk,exact,0,1,1,33.3,,
+https://www.example.com/blog/matcha-whisk-guide/,type_summary,,exact,0,1,1,33.3,10-25%,over
+https://www.example.com/blog/matcha-whisk-guide/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/matcha-whisk-guide/,type_summary,,related,1,0,1,33.3,20-35%,ok
+https://www.example.com/blog/matcha-whisk-guide/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/matcha-whisk-guide/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/matcha-whisk-guide/,type_summary,,other,1,0,1,33.3,,info
+https://www.example.com/blog/tea-kettle-temperature/,anchor,our gear notes,other,1,0,1,50.0,,
+https://www.example.com/blog/tea-kettle-temperature/,anchor,variable temperature kettle,partial,0,1,1,50.0,,
+https://www.example.com/blog/tea-kettle-temperature/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/blog/tea-kettle-temperature/,type_summary,,partial,0,1,1,50.0,30-45%,over
+https://www.example.com/blog/tea-kettle-temperature/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/tea-kettle-temperature/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/tea-kettle-temperature/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/tea-kettle-temperature/,type_summary,,other,1,0,1,50.0,,info
+https://www.example.com/blog/gyokuro-guide/,anchor,gyokuro,other,1,0,1,50.0,,
+https://www.example.com/blog/gyokuro-guide/,anchor,gyokuro tea,exact,0,1,1,50.0,,
+https://www.example.com/blog/gyokuro-guide/,type_summary,,exact,0,1,1,50.0,10-25%,over
+https://www.example.com/blog/gyokuro-guide/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/gyokuro-guide/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/gyokuro-guide/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/gyokuro-guide/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/gyokuro-guide/,type_summary,,other,1,0,1,50.0,,info
+https://www.example.com/blog/roasted-oolong/,anchor,roasted oolong,partial,3,0,3,75.0,,
+https://www.example.com/blog/roasted-oolong/,anchor,roasted oolong guide,title,1,0,1,25.0,,
+https://www.example.com/blog/roasted-oolong/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/blog/roasted-oolong/,type_summary,,partial,3,0,3,75.0,30-45%,over
+https://www.example.com/blog/roasted-oolong/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/roasted-oolong/,type_summary,,title_branded,1,0,1,25.0,5-15%,over
+https://www.example.com/blog/roasted-oolong/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/roasted-oolong/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/blog/oolong-vs-green-tea/,anchor,oolong vs green tea,exact,1,0,1,100.0,,
+https://www.example.com/blog/oolong-vs-green-tea/,type_summary,,exact,1,0,1,100.0,10-25%,over
+https://www.example.com/blog/oolong-vs-green-tea/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/blog/oolong-vs-green-tea/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/blog/oolong-vs-green-tea/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/blog/oolong-vs-green-tea/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/blog/oolong-vs-green-tea/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/,anchor,Tealark home page,branded,2,0,2,100.0,,
+https://www.example.com/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/,type_summary,,title_branded,2,0,2,100.0,5-15%,over
+https://www.example.com/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/shop/starter-teaware-set/,anchor,starter set,partial,1,0,1,100.0,,
+https://www.example.com/shop/starter-teaware-set/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/shop/starter-teaware-set/,type_summary,,partial,1,0,1,100.0,30-45%,over
+https://www.example.com/shop/starter-teaware-set/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/shop/starter-teaware-set/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/shop/starter-teaware-set/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/shop/starter-teaware-set/,type_summary,,other,0,0,0,0.0,,info
+https://www.example.com/faq/,anchor,how to make matcha FAQ,other,1,0,1,100.0,,
+https://www.example.com/faq/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/faq/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/faq/,type_summary,,related,0,0,0,0.0,20-35%,under
+https://www.example.com/faq/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/faq/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/faq/,type_summary,,other,1,0,1,100.0,,info
+https://www.example.com/shop/ceremonial-matcha-50g/,anchor,50g tin,related,2,0,2,100.0,,
+https://www.example.com/shop/ceremonial-matcha-50g/,type_summary,,exact,0,0,0,0.0,10-25%,under
+https://www.example.com/shop/ceremonial-matcha-50g/,type_summary,,partial,0,0,0,0.0,30-45%,under
+https://www.example.com/shop/ceremonial-matcha-50g/,type_summary,,related,2,0,2,100.0,20-35%,over
+https://www.example.com/shop/ceremonial-matcha-50g/,type_summary,,title_branded,0,0,0,0.0,5-15%,under
+https://www.example.com/shop/ceremonial-matcha-50g/,type_summary,,generic,0,0,0,0.0,0%,ok
+https://www.example.com/shop/ceremonial-matcha-50g/,type_summary,,other,0,0,0,0.0,,info

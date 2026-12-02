@@ -1,0 +1,149 @@
+query,page,clicks,impressions,position
+loose leaf tea online,https://www.example.com/,10,720,11.7
+loose leaf tea online,https://www.example.com/,6,480,12.5
+tealark,https://www.example.com/,810,1800,0.8
+tealark,https://www.example.com/,540,1200,1.6
+tealark tea,https://www.example.com/,243,540,1.0
+tealark tea,https://www.example.com/,162,360,1.8
+tealark about,https://www.example.com/about/,68,150,1.4
+tealark,https://www.example.com/about/,135,300,1.2
+caffeine free tea,https://www.example.com/blog/caffeine-free-tea/,113,1620,6.5
+caffeine free tea,https://www.example.com/blog/caffeine-free-tea/,56,1080,7.3
+best decaf tea,https://www.example.com/blog/caffeine-free-tea/,7,600,13.0
+tea without caffeine,https://www.example.com/blog/caffeine-free-tea/,13,500,10.0
+ceremonial grade matcha,https://www.example.com/blog/ceremonial-vs-culinary-matcha/,33,900,8.8
+ceremonial grade matcha,https://www.example.com/blog/ceremonial-vs-culinary-matcha/,17,600,9.6
+ceremonial vs culinary matcha,https://www.example.com/blog/ceremonial-vs-culinary-matcha/,36,480,5.7
+ceremonial vs culinary matcha,https://www.example.com/blog/ceremonial-vs-culinary-matcha/,21,320,6.5
+culinary grade matcha,https://www.example.com/blog/ceremonial-vs-culinary-matcha/,7,450,11.0
+chamomile tea,https://www.example.com/blog/chamomile-guide/,119,3600,9.2
+chamomile tea,https://www.example.com/blog/chamomile-guide/,57,2400,10.0
+chamomile tea benefits,https://www.example.com/blog/chamomile-guide/,48,720,6.7
+chamomile tea benefits,https://www.example.com/blog/chamomile-guide/,25,480,7.5
+does chamomile tea help sleep,https://www.example.com/blog/chamomile-guide/,15,540,9.7
+does chamomile tea help sleep,https://www.example.com/blog/chamomile-guide/,7,360,10.5
+tea cleanse plan,https://www.example.com/blog/deleted-post/,41,720,6.7
+tea cleanse plan,https://www.example.com/blog/deleted-post/,27,480,7.5
+tea detox,https://www.example.com/blog/deleted-post/,19,480,8.7
+tea detox,https://www.example.com/blog/deleted-post/,10,320,9.5
+how to use a gaiwan,https://www.example.com/blog/gaiwan-how-to-use/,128,1200,5.2
+how to use a gaiwan,https://www.example.com/blog/gaiwan-how-to-use/,59,800,6.0
+gaiwan,https://www.example.com/blog/gaiwan-how-to-use/,28,2160,11.7
+gaiwan,https://www.example.com/blog/gaiwan-how-to-use/,16,1440,12.5
+how to brew oolong tea,https://www.example.com/blog/gongfu-brewing-oolong/,54,1320,8.2
+how to brew oolong tea,https://www.example.com/blog/gongfu-brewing-oolong/,26,880,9.0
+gongfu cha oolong,https://www.example.com/blog/gongfu-brewing-oolong/,19,540,8.7
+gongfu cha oolong,https://www.example.com/blog/gongfu-brewing-oolong/,11,360,9.5
+green tea benefits,https://www.example.com/blog/green-tea-benefits/,190,3120,6.9
+green tea benefits,https://www.example.com/blog/green-tea-benefits/,98,2080,7.7
+is green tea good for you,https://www.example.com/blog/green-tea-benefits/,17,1020,10.7
+is green tea good for you,https://www.example.com/blog/green-tea-benefits/,11,680,11.5
+green tea antioxidants,https://www.example.com/blog/green-tea-benefits/,6,600,13.0
+green tea brewing temperature,https://www.example.com/blog/green-tea-brewing-temperature/,95,1140,5.5
+green tea brewing temperature,https://www.example.com/blog/green-tea-brewing-temperature/,50,760,6.3
+water temperature for green tea,https://www.example.com/blog/green-tea-brewing-temperature/,31,660,7.7
+water temperature for green tea,https://www.example.com/blog/green-tea-brewing-temperature/,16,440,8.5
+how long to steep green tea,https://www.example.com/blog/green-tea-brewing-temperature/,22,840,9.2
+how long to steep green tea,https://www.example.com/blog/green-tea-brewing-temperature/,14,560,10.0
+gyokuro tea,https://www.example.com/blog/gyokuro-guide/,59,900,6.7
+gyokuro tea,https://www.example.com/blog/gyokuro-guide/,30,600,7.5
+what is gyokuro,https://www.example.com/blog/gyokuro-guide/,12,500,10.0
+shade grown green tea,https://www.example.com/blog/gyokuro-guide/,5,300,12.0
+how to make matcha,https://www.example.com/blog/how-to-make-matcha/,124,2460,7.1
+how to make matcha,https://www.example.com/blog/how-to-make-matcha/,70,1640,7.9
+how to make matcha at home,https://www.example.com/blog/how-to-make-matcha/,22,600,9.0
+make matcha without whisk,https://www.example.com/blog/how-to-make-matcha/,5,380,12.0
+kyusu teapot,https://www.example.com/blog/kyusu-teapot-guide/,59,960,6.7
+kyusu teapot,https://www.example.com/blog/kyusu-teapot-guide/,27,640,7.5
+japanese teapot,https://www.example.com/blog/kyusu-teapot-guide/,30,1440,10.2
+japanese teapot,https://www.example.com/blog/kyusu-teapot-guide/,16,960,11.0
+how much caffeine in matcha,https://www.example.com/blog/matcha-caffeine/,47,1560,8.7
+how much caffeine in matcha,https://www.example.com/blog/matcha-caffeine/,31,1040,9.5
+matcha vs coffee caffeine,https://www.example.com/blog/matcha-caffeine/,8,700,13.0
+matcha latte recipe,https://www.example.com/blog/matcha-latte-recipe/,78,1920,7.7
+matcha latte recipe,https://www.example.com/blog/matcha-latte-recipe/,49,1280,8.5
+iced matcha latte,https://www.example.com/blog/matcha-latte-recipe/,28,1260,10.2
+iced matcha latte,https://www.example.com/blog/matcha-latte-recipe/,15,840,11.0
+how to make a matcha latte,https://www.example.com/blog/matcha-latte-recipe/,5,700,14.0
+matcha whisk,https://www.example.com/blog/matcha-whisk-guide/,84,1080,6.2
+matcha whisk,https://www.example.com/blog/matcha-whisk-guide/,42,720,7.0
+bamboo whisk for matcha,https://www.example.com/blog/matcha-whisk-guide/,16,500,9.0
+chasen,https://www.example.com/blog/matcha-whisk-guide/,4,300,12.0
+tea sale,https://www.example.com/blog/old-tea-sale/,11,300,9.0
+oolong vs green tea,https://www.example.com/blog/oolong-vs-green-tea/,72,900,6.2
+oolong vs green tea,https://www.example.com/blog/oolong-vs-green-tea/,34,600,7.0
+oolong tea,https://www.example.com/blog/oolong-vs-green-tea/,23,1500,11.7
+oolong tea,https://www.example.com/blog/oolong-vs-green-tea/,13,1000,12.5
+is oolong healthier than green tea,https://www.example.com/blog/oolong-vs-green-tea/,4,400,13.0
+peppermint tea,https://www.example.com/blog/peppermint-tea/,65,3000,10.7
+peppermint tea,https://www.example.com/blog/peppermint-tea/,32,2000,11.5
+peppermint tea benefits,https://www.example.com/blog/peppermint-tea/,17,480,8.7
+peppermint tea benefits,https://www.example.com/blog/peppermint-tea/,10,320,9.5
+roasted oolong tea,https://www.example.com/blog/roasted-oolong/,50,840,6.7
+roasted oolong tea,https://www.example.com/blog/roasted-oolong/,26,560,7.5
+dark roast oolong,https://www.example.com/blog/roasted-oolong/,11,500,10.0
+rooibos tea,https://www.example.com/blog/rooibos-guide/,81,2040,7.7
+rooibos tea,https://www.example.com/blog/rooibos-guide/,52,1360,8.5
+what is rooibos,https://www.example.com/blog/rooibos-guide/,17,480,8.7
+what is rooibos,https://www.example.com/blog/rooibos-guide/,9,320,9.5
+red bush tea,https://www.example.com/blog/rooibos-guide/,7,500,12.0
+sencha tea,https://www.example.com/blog/sencha-guide/,127,1680,5.9
+sencha tea,https://www.example.com/blog/sencha-guide/,77,1120,6.7
+what is sencha,https://www.example.com/blog/sencha-guide/,23,540,7.7
+what is sencha,https://www.example.com/blog/sencha-guide/,13,360,8.5
+sencha green tea,https://www.example.com/blog/sencha-guide/,17,700,10.0
+tea kettle with temperature control,https://www.example.com/blog/tea-kettle-temperature/,45,900,7.7
+tea kettle with temperature control,https://www.example.com/blog/tea-kettle-temperature/,24,600,8.5
+variable temperature kettle,https://www.example.com/blog/tea-kettle-temperature/,14,540,9.7
+variable temperature kettle,https://www.example.com/blog/tea-kettle-temperature/,8,360,10.5
+tieguanyin tea,https://www.example.com/blog/tieguanyin-guide/,90,1020,5.7
+tieguanyin tea,https://www.example.com/blog/tieguanyin-guide/,41,680,6.5
+tie guan yin,https://www.example.com/blog/tieguanyin-guide/,34,660,7.7
+tie guan yin,https://www.example.com/blog/tieguanyin-guide/,14,440,8.5
+iron goddess tea,https://www.example.com/blog/tieguanyin-guide/,12,600,11.0
+yixing teapot,https://www.example.com/blog/yixing-teapot-guide/,162,1860,5.7
+yixing teapot,https://www.example.com/blog/yixing-teapot-guide/,80,1240,6.5
+yixing clay teapot,https://www.example.com/blog/yixing-teapot-guide/,18,540,8.7
+yixing clay teapot,https://www.example.com/blog/yixing-teapot-guide/,11,360,9.5
+how to season yixing teapot,https://www.example.com/blog/yixing-teapot-guide/,15,700,11.0
+how to store loose leaf tea,https://www.example.com/faq/,8,700,13.0
+tealark faq,https://www.example.com/faq/,40,90,1.6
+green tea,https://www.example.com/green-tea/,98,13200,13.7
+green tea,https://www.example.com/green-tea/,56,8800,14.5
+loose leaf green tea,https://www.example.com/green-tea/,66,1080,6.7
+loose leaf green tea,https://www.example.com/green-tea/,31,720,7.5
+best green tea,https://www.example.com/green-tea/,20,540,8.7
+best green tea,https://www.example.com/green-tea/,10,360,9.5
+herbal tea,https://www.example.com/herbal-tea/,40,8400,15.7
+herbal tea,https://www.example.com/herbal-tea/,19,5600,16.5
+best herbal tea,https://www.example.com/herbal-tea/,38,960,7.7
+best herbal tea,https://www.example.com/herbal-tea/,24,640,8.5
+herbal tea blends,https://www.example.com/herbal-tea/,10,500,11.0
+matcha,https://www.example.com/matcha/,10,9000,20.7
+matcha,https://www.example.com/matcha/,6,6000,21.5
+matcha powder,https://www.example.com/matcha/,226,3120,5.8
+matcha powder,https://www.example.com/matcha/,135,2080,6.6
+buy matcha,https://www.example.com/matcha/,62,1440,8.2
+buy matcha,https://www.example.com/matcha/,35,960,9.0
+matcha green tea powder,https://www.example.com/matcha/,13,700,11.0
+tealark matcha,https://www.example.com/matcha/,216,480,1.1
+tealark matcha,https://www.example.com/matcha/,144,320,1.9
+oolong tea,https://www.example.com/oolong-tea/,187,5400,8.5
+oolong tea,https://www.example.com/oolong-tea/,108,3600,9.3
+loose leaf oolong,https://www.example.com/oolong-tea/,18,480,8.7
+loose leaf oolong,https://www.example.com/oolong-tea/,10,320,9.5
+buy oolong tea,https://www.example.com/oolong-tea/,10,700,12.0
+tealark shipping,https://www.example.com/shipping/,90,200,1.5
+buy ceremonial matcha,https://www.example.com/shop/ceremonial-matcha-50g/,25,500,7.0
+ceremonial grade matcha,https://www.example.com/shop/ceremonial-matcha-50g/,1,120,14.0
+tealark matcha tin,https://www.example.com/shop/ceremonial-matcha-50g/,63,140,1.7
+tea starter set,https://www.example.com/shop/starter-teaware-set/,22,600,9.0
+teapot and cups set,https://www.example.com/shop/starter-teaware-set/,7,450,12.0
+teaware,https://www.example.com/teaware/,31,4800,14.7
+teaware,https://www.example.com/teaware/,14,3200,15.5
+tea set,https://www.example.com/teaware/,88,2400,8.7
+tea set,https://www.example.com/teaware/,50,1600,9.5
+loose leaf teapot,https://www.example.com/teaware/,12,600,11.0
+matcha powder,http://example.com/matcha?utm_source=x,18,400,6.5
+sencha tea,HTTPS://WWW.EXAMPLE.COM/blog/sencha-guide,14,300,6.0
+green tea,https://www.example.com/green-tea/#reviews,40,1500,14.5

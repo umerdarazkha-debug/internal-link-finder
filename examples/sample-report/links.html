@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internal link plan</title>
+<style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --fg:#17202b; --mute:#5b6675; --line:#e2e6eb; --accent:#0f766e; --chip:#eef1f4; --bad:#b42318; --warn:#9a5b00; --good:#1f7a4c; --bar:#cfd6de; --mark:#fff0b3;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color-scheme:light }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1318; --panel:#161b22; --fg:#e6ebf1; --mute:#9aa5b4; --line:#272f39; --accent:#2cc9b4; --chip:#1f2630; --bad:#f97066; --warn:#f2b54a; --good:#4ade80; --bar:#33404d; --mark:#5c4a00; color-scheme:dark } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 var(--font) }
+.wrap { max-width:1180px; margin:0 auto; padding:28px 16px 64px }
+h1 { font-size:26px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em }
+h2 { font-size:18px; margin:26px 0 10px }
+h3 { font-size:16px; margin:0 0 6px; overflow-wrap:anywhere }
+.sub { color:var(--mute); margin:0 0 22px; overflow-wrap:anywhere }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px }
+.tile { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px }
+.tile b { display:block; font-size:26px; line-height:1.1; font-variant-numeric:tabular-nums }
+.tile span { color:var(--mute); font-size:13px }
+.box { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:14px 16px; margin-bottom:18px }
+.box.warn { border-left-color:var(--warn) }
+.box p { margin:0 0 6px } .box p:last-child { margin:0 }
+.box ul { margin:6px 0 0; padding-left:20px; color:var(--mute) }
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin:22px 0 12px; border-bottom:1px solid var(--line) }
+.tabs button { font:inherit; font-weight:600; color:var(--mute); background:none; border:0; border-bottom:2px solid transparent; padding:10px 12px; cursor:pointer }
+.tabs button[aria-selected="true"] { color:var(--fg); border-bottom-color:var(--accent) }
+.tools { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px }
+.tools input, .tools select { font:inherit; color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 10px; min-width:0; max-width:100% }
+.tools input { flex:1 1 220px }
+.scroll { overflow-x:auto; background:var(--panel); border:1px solid var(--line); border-radius:10px }
+table { border-collapse:collapse; width:100%; font-size:14px }
+th, td { text-align:left; padding:8px 10px; border-top:1px solid var(--line); vertical-align:top }
+thead th { border-top:0; color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+.url { font:13px/1.4 var(--mono); overflow-wrap:anywhere }
+mark { background:var(--mark); color:inherit; padding:0 2px; border-radius:3px }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:12px }
+.meta { color:var(--mute); font-size:13px }
+.chip { display:inline-block; background:var(--chip); border-radius:99px; padding:1px 9px; font-size:12px; font-weight:600; color:var(--mute); white-space:nowrap }
+.chip.ok, .ok { color:var(--good) } .chip.over, .over, .chip.missing, .missing { color:var(--bad) } .chip.under, .under { color:var(--warn) }
+.mix { display:grid; grid-template-columns:110px minmax(120px,1fr) 150px; gap:4px 10px; align-items:center; margin:8px 0 12px; font-size:13px }
+.track { position:relative; height:12px; background:var(--chip); border-radius:99px; overflow:hidden }
+.band { position:absolute; top:0; bottom:0; background:var(--bar); opacity:.9 }
+.fill { position:absolute; top:3px; bottom:3px; left:0; background:var(--accent); border-radius:99px }
+.note { color:var(--mute); font-size:13px }
+.count { color:var(--mute); font-size:13px; margin:0 0 10px }
+.empty { color:var(--mute); padding:24px 0 }
+ol.how li, ul.how li { margin:6px 0 }
+footer { color:var(--mute); font-size:13px; margin-top:28px }
+[hidden] { display:none !important }
+@media (max-width:600px) { .mix { grid-template-columns:90px 1fr } .mix .rng { grid-column:1 / -1 } .wrap { padding:20px 16px 48px } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Internal link plan</h1>
+<p class="sub">33 pages crawled, 33 matched to Search Console. Made with internal-link-finder 1.0.0 on 2026-12-01.</p>
+<div class="tiles"><div class="tile"><b>33</b><span>pages crawled</span></div><div class="tile"><b>30</b><span>target pages</span></div><div class="tile"><b>16</b><span>links to add</span></div><div class="tile"><b>5</b><span>topic clusters</span></div><div class="tile"><b>1</b><span>orphan pages</span></div><div class="tile"><b>97%</b><span>GSC pages found in crawl</span></div></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="summary" aria-selected="false">Summary</button><button role="tab" data-tab="plan" aria-selected="false">Link plan</button><button role="tab" data-tab="anchors" aria-selected="false">Anchor plan</button><button role="tab" data-tab="terms" aria-selected="false">Related terms</button><button role="tab" data-tab="clusters" aria-selected="false">Clusters</button><button role="tab" data-tab="how" aria-selected="false">How it works</button></div>
+<section class="panel" id="summary">
+<div class="box"><p><strong>1 page in the export is not in the crawl</strong> (deleted, redirected, blocked or not crawled):</p><ul><li class="url">https://www.example.com/blog/deleted-post/ (2000 impressions)</li></ul></div>
+<div class="box"><p><strong>These are suggestions, not instructions.</strong> The tool checks text mentions and numbers. Read each sentence before you add a link. Every numeric range in this report is a rule of thumb, not a Google rule.</p><ul><li>76 queries were seen, 2 of them on more than one page. Each query counts for one owner page only.</li><li>Pages dropped as sources and targets: 1 noindex, 0 with a status other than 200, 0 excluded by --exclude.</li></ul></div>
+<h2>Top target pages</h2>
+<div class="scroll"><table><thead><tr><th>Target</th><th>Main keyword</th><th class="num">Opportunity</th><th class="num">New links</th><th class="num">PageRank before</th><th class="num">PageRank after</th><th class="num">Rank</th></tr></thead><tbody>
+<tr><td><a class="url" href="https://www.example.com/green-tea/" rel="noopener noreferrer" target="_blank">/green-tea/</a><div class="meta">Green Tea: Loose Leaf Sencha, Gyokuro and More | Tealark</div></td><td>green tea</td><td class="num">15375</td><td class="num">0</td><td class="num">0.0710</td><td class="num">0.0639</td><td class="num">4 to 5</td></tr>
+<tr><td><a class="url" href="https://www.example.com/herbal-tea/" rel="noopener noreferrer" target="_blank">/herbal-tea/</a><div class="meta">Herbal Tea: Caffeine Free Blends | Tealark</div></td><td>herbal tea</td><td class="num">8549</td><td class="num">0</td><td class="num">0.0725</td><td class="num">0.0685</td><td class="num">3 to 2</td></tr>
+<tr><td><a class="url" href="https://www.example.com/oolong-tea/" rel="noopener noreferrer" target="_blank">/oolong-tea/</a><div class="meta">Oolong Tea: Tieguanyin, Roasted and Mountain Oolong | Tealark</div></td><td>oolong tea</td><td class="num">7683</td><td class="num">0</td><td class="num">0.0681</td><td class="num">0.0635</td><td class="num">6 to 6</td></tr>
+<tr><td><a class="url" href="https://www.example.com/teaware/" rel="noopener noreferrer" target="_blank">/teaware/</a><div class="meta">Teaware: Teapots, Gaiwans and Tea Sets | Tealark</div></td><td>teaware</td><td class="num">7592</td><td class="num">1</td><td class="num">0.0686</td><td class="num">0.0680</td><td class="num">5 to 3</td></tr>
+<tr><td><a class="url" href="https://www.example.com/matcha/" rel="noopener noreferrer" target="_blank">/matcha/</a><div class="meta">Matcha Powder: Ceremonial and Culinary | Tealark</div></td><td>matcha powder</td><td class="num">6904</td><td class="num">0</td><td class="num">0.0735</td><td class="num">0.0678</td><td class="num">2 to 4</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/chamomile-guide/" rel="noopener noreferrer" target="_blank">/blog/chamomile-guide/</a><div class="meta">Chamomile Tea Guide | Tealark</div></td><td>chamomile tea</td><td class="num">5884</td><td class="num">0</td><td class="num">0.0181</td><td class="num">0.0151</td><td class="num">17 to 28</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/green-tea-benefits/" rel="noopener noreferrer" target="_blank">/blog/green-tea-benefits/</a><div class="meta">Green Tea Benefits: What the Research Says | Tealark</div></td><td>green tea benefits</td><td class="num">5614</td><td class="num">1</td><td class="num">0.0155</td><td class="num">0.0179</td><td class="num">23 to 24</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/matcha-latte-recipe/" rel="noopener noreferrer" target="_blank">/blog/matcha-latte-recipe/</a><div class="meta">Matcha Latte Recipe: Hot or Iced | Tealark</div></td><td>matcha latte recipe</td><td class="num">4281</td><td class="num">1</td><td class="num">0.0129</td><td class="num">0.0160</td><td class="num">30 to 25</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/gaiwan-how-to-use/" rel="noopener noreferrer" target="_blank">/blog/gaiwan-how-to-use/</a><div class="meta">How to Use a Gaiwan | Tealark</div></td><td>gaiwan</td><td class="num">3976</td><td class="num">0</td><td class="num">0.0207</td><td class="num">0.0203</td><td class="num">14 to 15</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/peppermint-tea/" rel="noopener noreferrer" target="_blank">/blog/peppermint-tea/</a><div class="meta">Peppermint Tea: Benefits and How to Brew | Tealark</div></td><td>peppermint tea</td><td class="num">3916</td><td class="num">1</td><td class="num">0.0047</td><td class="num">0.0151</td><td class="num">32 to 29</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/how-to-make-matcha/" rel="noopener noreferrer" target="_blank">/blog/how-to-make-matcha/</a><div class="meta">How to Make Matcha at Home | Tealark</div></td><td>how to make matcha</td><td class="num">3903</td><td class="num">0</td><td class="num">0.0202</td><td class="num">0.0200</td><td class="num">15 to 16</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/sencha-guide/" rel="noopener noreferrer" target="_blank">/blog/sencha-guide/</a><div class="meta">Sencha Guide: Japan&#x27;s Everyday Green Tea | Tealark</div></td><td>sencha tea</td><td class="num">3742</td><td class="num">1</td><td class="num">0.0237</td><td class="num">0.0243</td><td class="num">11 to 11</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/yixing-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/yixing-teapot-guide/</a><div class="meta">Yixing Teapot Guide: Choosing and Seasoning | Tealark</div></td><td>yixing teapot</td><td class="num">3707</td><td class="num">0</td><td class="num">0.0151</td><td class="num">0.0134</td><td class="num">26 to 31</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/rooibos-guide/" rel="noopener noreferrer" target="_blank">/blog/rooibos-guide/</a><div class="meta">Rooibos Tea Guide | Tealark</div></td><td>rooibos tea</td><td class="num">3507</td><td class="num">0</td><td class="num">0.0224</td><td class="num">0.0198</td><td class="num">12 to 18</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/green-tea-brewing-temperature/" rel="noopener noreferrer" target="_blank">/blog/green-tea-brewing-temperature/</a><div class="meta">Green Tea Brewing Temperature Guide | Tealark</div></td><td>green tea brewing temperature</td><td class="num">3439</td><td class="num">2</td><td class="num">0.0155</td><td class="num">0.0224</td><td class="num">24 to 14</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/kyusu-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/kyusu-teapot-guide/</a><div class="meta">Kyusu Teapot Guide: Japanese Side Handle Pots | Tealark</div></td><td>japanese teapot</td><td class="num">2917</td><td class="num">0</td><td class="num">0.0179</td><td class="num">0.0159</td><td class="num">18 to 26</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/caffeine-free-tea/" rel="noopener noreferrer" target="_blank">/blog/caffeine-free-tea/</a><div class="meta">Caffeine Free Tea: What to Drink Instead | Tealark</div></td><td>caffeine free tea</td><td class="num">2886</td><td class="num">1</td><td class="num">0.0181</td><td class="num">0.0198</td><td class="num">16 to 17</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/tieguanyin-guide/" rel="noopener noreferrer" target="_blank">/blog/tieguanyin-guide/</a><div class="meta">Tieguanyin Guide: Iron Goddess Oolong | Tealark</div></td><td>tieguanyin tea</td><td class="num">2658</td><td class="num">1</td><td class="num">0.0211</td><td class="num">0.0239</td><td class="num">13 to 12</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/matcha-caffeine/" rel="noopener noreferrer" target="_blank">/blog/matcha-caffeine/</a><div class="meta">How Much Caffeine in Matcha? | Tealark</div></td><td>how much caffeine in matcha</td><td class="num">2324</td><td class="num">1</td><td class="num">0.0160</td><td class="num">0.0182</td><td class="num">22 to 23</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/gongfu-brewing-oolong/" rel="noopener noreferrer" target="_blank">/blog/gongfu-brewing-oolong/</a><div class="meta">Gongfu Brewing for Oolong Tea | Tealark</div></td><td>how to brew oolong tea</td><td class="num">2307</td><td class="num">2</td><td class="num">0.0150</td><td class="num">0.0235</td><td class="num">28 to 13</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/ceremonial-vs-culinary-matcha/" rel="noopener noreferrer" target="_blank">/blog/ceremonial-vs-culinary-matcha/</a><div class="meta">Ceremonial vs Culinary Matcha: What Is the Difference? | Tealark</div></td><td>ceremonial grade matcha</td><td class="num">2060</td><td class="num">1</td><td class="num">0.0167</td><td class="num">0.0184</td><td class="num">20 to 21</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/matcha-whisk-guide/" rel="noopener noreferrer" target="_blank">/blog/matcha-whisk-guide/</a><div class="meta">Matcha Whisk Guide: Choosing and Caring for a Chasen | Tealark</div></td><td>matcha whisk</td><td class="num">2025</td><td class="num">1</td><td class="num">0.0177</td><td class="num">0.0184</td><td class="num">19 to 22</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/tea-kettle-temperature/" rel="noopener noreferrer" target="_blank">/blog/tea-kettle-temperature/</a><div class="meta">Tea Kettle with Temperature Control: Is It Worth It? | Tealark</div></td><td>tea kettle with temperature control</td><td class="num">1778</td><td class="num">1</td><td class="num">0.0083</td><td class="num">0.0187</td><td class="num">31 to 20</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/gyokuro-guide/" rel="noopener noreferrer" target="_blank">/blog/gyokuro-guide/</a><div class="meta">Gyokuro Guide: Shade Grown Green Tea | Tealark</div></td><td>gyokuro tea</td><td class="num">1739</td><td class="num">1</td><td class="num">0.0155</td><td class="num">0.0189</td><td class="num">25 to 19</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/roasted-oolong/" rel="noopener noreferrer" target="_blank">/blog/roasted-oolong/</a><div class="meta">Roasted Oolong Tea: Dark Roast Guide | Tealark</div></td><td>roasted oolong tea</td><td class="num">1469</td><td class="num">0</td><td class="num">0.0255</td><td class="num">0.0257</td><td class="num">10 to 10</td></tr>
+</tbody></table></div>
+<p class="note">Opportunity = sum of impressions x (1 - (position - 1) / 30) for the queries the page owns inside the 4.0 to 20.0 position band (heuristic). PageRank is a model of your internal links only, and the numbers sum to 1 across the crawled pages.</p>
+</section>
+<section class="panel" id="plan">
+<h2>Link plan</h2>
+<div class="tools"><select id="filter-target" aria-label="Filter by target"><option value="">All targets</option><option value="https://www.example.com/blog/caffeine-free-tea/">/blog/caffeine-free-tea/</option><option value="https://www.example.com/blog/ceremonial-vs-culinary-matcha/">/blog/ceremonial-vs-culinary-matcha/</option><option value="https://www.example.com/blog/gongfu-brewing-oolong/">/blog/gongfu-brewing-oolong/</option><option value="https://www.example.com/blog/green-tea-benefits/">/blog/green-tea-benefits/</option><option value="https://www.example.com/blog/green-tea-brewing-temperature/">/blog/green-tea-brewing-temperature/</option><option value="https://www.example.com/blog/gyokuro-guide/">/blog/gyokuro-guide/</option><option value="https://www.example.com/blog/matcha-caffeine/">/blog/matcha-caffeine/</option><option value="https://www.example.com/blog/matcha-latte-recipe/">/blog/matcha-latte-recipe/</option><option value="https://www.example.com/blog/matcha-whisk-guide/">/blog/matcha-whisk-guide/</option><option value="https://www.example.com/blog/peppermint-tea/">/blog/peppermint-tea/</option><option value="https://www.example.com/blog/sencha-guide/">/blog/sencha-guide/</option><option value="https://www.example.com/blog/tea-kettle-temperature/">/blog/tea-kettle-temperature/</option><option value="https://www.example.com/blog/tieguanyin-guide/">/blog/tieguanyin-guide/</option><option value="https://www.example.com/teaware/">/teaware/</option></select><input id="filter-text" type="search" placeholder="Search source, sentence or anchor" aria-label="Search"></div>
+<p class="count" id="plan-count">16 suggestions shown</p>
+<div class="scroll"><table><thead><tr><th class="num">#</th><th>Source page</th><th>Sentence</th><th>Anchor</th><th>Type</th><th>Target page</th><th>Related term near the link</th><th class="num">Score</th></tr></thead><tbody id="plan-body">
+<tr data-target="https://www.example.com/blog/tea-kettle-temperature/"><td class="num">1</td><td><a class="url" href="https://www.example.com/teaware/" rel="noopener noreferrer" target="_blank">/teaware/</a></td><td>A <mark>variable temperature kettle</mark> takes the guesswork out of brewing. <span class="chip">hub to spoke</span></td><td>variable temperature kettle</td><td><span class="chip">partial</span></td><td><a class="url" href="https://www.example.com/blog/tea-kettle-temperature/" rel="noopener noreferrer" target="_blank">/blog/tea-kettle-temperature/</a></td><td><span class="meta">none needed</span></td><td class="num">0.387</td></tr>
+<tr data-target="https://www.example.com/blog/peppermint-tea/"><td class="num">2</td><td><a class="url" href="https://www.example.com/herbal-tea/" rel="noopener noreferrer" target="_blank">/herbal-tea/</a></td><td><span class="meta">Add a sentence that uses the anchor "<mark>peppermint tea</mark>".</span> <span class="chip">needs new sentence</span> <span class="chip">hub to spoke</span></td><td>peppermint tea</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/peppermint-tea/" rel="noopener noreferrer" target="_blank">/blog/peppermint-tea/</a></td><td><span class="meta">none needed</span></td><td class="num">0.331</td></tr>
+<tr data-target="https://www.example.com/teaware/"><td class="num">3</td><td><a class="url" href="https://www.example.com/blog/kyusu-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/kyusu-teapot-guide/</a></td><td><span class="meta">Add a sentence that uses the anchor "<mark>tea set</mark>".</span> <span class="chip">needs new sentence</span> <span class="chip">spoke to hub</span></td><td>tea set</td><td><span class="chip">partial</span></td><td><a class="url" href="https://www.example.com/teaware/" rel="noopener noreferrer" target="_blank">/teaware/</a></td><td>mention <b>loose leaf teapot</b> in this sentence or the next one</td><td class="num">0.322</td></tr>
+<tr data-target="https://www.example.com/blog/matcha-latte-recipe/"><td class="num">4</td><td><a class="url" href="https://www.example.com/blog/how-to-make-matcha/" rel="noopener noreferrer" target="_blank">/blog/how-to-make-matcha/</a></td><td>If you prefer a milky drink, try our matcha <mark>latte recipe</mark> once you have the basic bowl right.</td><td>latte recipe</td><td><span class="chip">partial</span></td><td><a class="url" href="https://www.example.com/blog/matcha-latte-recipe/" rel="noopener noreferrer" target="_blank">/blog/matcha-latte-recipe/</a></td><td>mention <b>iced matcha latte</b> in this sentence or the next one</td><td class="num">0.139</td></tr>
+<tr data-target="https://www.example.com/blog/green-tea-brewing-temperature/"><td class="num">5</td><td><a class="url" href="https://www.example.com/blog/sencha-guide/" rel="noopener noreferrer" target="_blank">/blog/sencha-guide/</a></td><td>The right <mark>green tea brewing temperature</mark> keeps it sweet, and a second steep is usually even better.</td><td>green tea brewing temperature</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/green-tea-brewing-temperature/" rel="noopener noreferrer" target="_blank">/blog/green-tea-brewing-temperature/</a></td><td>mention <b>water temperature</b> in this sentence or the next one</td><td class="num">0.094</td></tr>
+<tr data-target="https://www.example.com/blog/sencha-guide/"><td class="num">6</td><td><a class="url" href="https://www.example.com/blog/gyokuro-guide/" rel="noopener noreferrer" target="_blank">/blog/gyokuro-guide/</a></td><td>Use water around 50 to 60 degrees, a lower green tea brewing temperature than for <mark>sencha tea</mark>, and steep for two minutes.</td><td>sencha tea</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/sencha-guide/" rel="noopener noreferrer" target="_blank">/blog/sencha-guide/</a></td><td>mention <b>sencha green tea</b> in this sentence or the next one</td><td class="num">0.090</td></tr>
+<tr data-target="https://www.example.com/blog/green-tea-brewing-temperature/"><td class="num">7</td><td><a class="url" href="https://www.example.com/blog/gyokuro-guide/" rel="noopener noreferrer" target="_blank">/blog/gyokuro-guide/</a></td><td>Use water around 50 to 60 degrees, a lower green <mark>tea brewing temperature</mark> than for sencha tea, and steep for two minutes.</td><td>tea brewing temperature</td><td><span class="chip">partial</span></td><td><a class="url" href="https://www.example.com/blog/green-tea-brewing-temperature/" rel="noopener noreferrer" target="_blank">/blog/green-tea-brewing-temperature/</a></td><td>mention <b>water temperature</b> in this sentence or the next one</td><td class="num">0.089</td></tr>
+<tr data-target="https://www.example.com/blog/gongfu-brewing-oolong/"><td class="num">8</td><td><a class="url" href="https://www.example.com/blog/roasted-oolong/" rel="noopener noreferrer" target="_blank">/blog/roasted-oolong/</a></td><td>For the method, see <mark>how to brew oolong tea</mark> in our brewing guide.</td><td>how to brew oolong tea</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/gongfu-brewing-oolong/" rel="noopener noreferrer" target="_blank">/blog/gongfu-brewing-oolong/</a></td><td>mention <b>gongfu cha oolong</b> in this sentence or the next one</td><td class="num">0.071</td></tr>
+<tr data-target="https://www.example.com/blog/caffeine-free-tea/"><td class="num">9</td><td><a class="url" href="https://www.example.com/blog/rooibos-guide/" rel="noopener noreferrer" target="_blank">/blog/rooibos-guide/</a></td><td>Rooibos tea is a popular choice for a <mark>caffeine free</mark> tea routine.</td><td>caffeine free</td><td><span class="chip">partial</span></td><td><a class="url" href="https://www.example.com/blog/caffeine-free-tea/" rel="noopener noreferrer" target="_blank">/blog/caffeine-free-tea/</a></td><td>mention <b>best decaf tea</b> in this sentence or the next one</td><td class="num">0.066</td></tr>
+<tr data-target="https://www.example.com/blog/gongfu-brewing-oolong/"><td class="num">10</td><td><a class="url" href="https://www.example.com/blog/tieguanyin-guide/" rel="noopener noreferrer" target="_blank">/blog/tieguanyin-guide/</a></td><td>The <mark>gongfu cha oolong</mark> method suits rolled leaves well.</td><td>gongfu cha oolong</td><td><span class="chip">partial</span></td><td><a class="url" href="https://www.example.com/blog/gongfu-brewing-oolong/" rel="noopener noreferrer" target="_blank">/blog/gongfu-brewing-oolong/</a></td><td><span class="meta">none needed</span></td><td class="num">0.065</td></tr>
+<tr data-target="https://www.example.com/blog/matcha-whisk-guide/"><td class="num">11</td><td><a class="url" href="https://www.example.com/blog/matcha-latte-recipe/" rel="noopener noreferrer" target="_blank">/blog/matcha-latte-recipe/</a></td><td>Add the milk last so the layers stay clean, and a <mark>matcha whisk</mark> gives the best foam.</td><td>matcha whisk</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/matcha-whisk-guide/" rel="noopener noreferrer" target="_blank">/blog/matcha-whisk-guide/</a></td><td>mention <b>bamboo whisk</b> in this sentence or the next one</td><td class="num">0.057</td></tr>
+<tr data-target="https://www.example.com/blog/ceremonial-vs-culinary-matcha/"><td class="num">12</td><td><a class="url" href="https://www.example.com/blog/matcha-latte-recipe/" rel="noopener noreferrer" target="_blank">/blog/matcha-latte-recipe/</a></td><td>Use <mark>ceremonial grade matcha</mark> for the best colour, and sift it first so it blends cleanly.</td><td>ceremonial grade matcha</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/ceremonial-vs-culinary-matcha/" rel="noopener noreferrer" target="_blank">/blog/ceremonial-vs-culinary-matcha/</a></td><td>mention <b>culinary</b> in this sentence or the next one</td><td class="num">0.056</td></tr>
+<tr data-target="https://www.example.com/blog/green-tea-benefits/"><td class="num">13</td><td><a class="url" href="https://www.example.com/blog/matcha-caffeine/" rel="noopener noreferrer" target="_blank">/blog/matcha-caffeine/</a></td><td>Like other green <mark>tea benefits</mark>, the calm focus comes from theanine.</td><td>tea benefits</td><td><span class="chip">partial</span></td><td><a class="url" href="https://www.example.com/blog/green-tea-benefits/" rel="noopener noreferrer" target="_blank">/blog/green-tea-benefits/</a></td><td>mention <b>green tea antioxidants</b> in this sentence or the next one</td><td class="num">0.050</td></tr>
+<tr data-target="https://www.example.com/blog/gyokuro-guide/"><td class="num">14</td><td><a class="url" href="https://www.example.com/blog/sencha-guide/" rel="noopener noreferrer" target="_blank">/blog/sencha-guide/</a></td><td>Sencha is grown in full sun, while <mark>gyokuro tea</mark> is shaded for weeks before harvest, which makes it sweeter.</td><td>gyokuro tea</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/gyokuro-guide/" rel="noopener noreferrer" target="_blank">/blog/gyokuro-guide/</a></td><td><span class="meta">none needed</span></td><td class="num">0.045</td></tr>
+<tr data-target="https://www.example.com/blog/matcha-caffeine/"><td class="num">15</td><td><a class="url" href="https://www.example.com/blog/green-tea-benefits/" rel="noopener noreferrer" target="_blank">/blog/green-tea-benefits/</a></td><td>Check <mark>how much caffeine in matcha</mark> before you drink it late.</td><td>how much caffeine in matcha</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/matcha-caffeine/" rel="noopener noreferrer" target="_blank">/blog/matcha-caffeine/</a></td><td>mention <b>coffee caffeine</b> in this sentence or the next one</td><td class="num">0.020</td></tr>
+<tr data-target="https://www.example.com/blog/tieguanyin-guide/"><td class="num">16</td><td><a class="url" href="https://www.example.com/blog/gaiwan-how-to-use/" rel="noopener noreferrer" target="_blank">/blog/gaiwan-how-to-use/</a></td><td>It suits delicate teas like <mark>tieguanyin tea</mark>, where you want to watch the leaf open.</td><td>tieguanyin tea</td><td><span class="chip">exact</span></td><td><a class="url" href="https://www.example.com/blog/tieguanyin-guide/" rel="noopener noreferrer" target="_blank">/blog/tieguanyin-guide/</a></td><td>mention <b>iron goddess tea</b> in this sentence or the next one</td><td class="num">0.018</td></tr>
+</tbody></table></div>
+<p class="note">Score = (relevance x 0.5 + source PageRank x 0.3 + same-cluster bonus 0.2) x target opportunity share. A heuristic for ordering, not a prediction.</p>
+</section>
+<section class="panel" id="anchors"><h2>Anchor plan</h2>
+<p class="note">Target mix for the total of existing plus new body inlinks (heuristic): exact 10-25%, partial 30-45%, related 20-35%, title or branded 5-15%, generic 0%. No single anchor above 30% of a page's inlinks (at least one is always allowed).</p>
+<div class="card"><h3><a class="url" href="https://www.example.com/green-tea/" rel="noopener noreferrer" target="_blank">/green-tea/</a></h3><div class="meta">Green Tea: Loose Leaf Sencha, Gyokuro and More | Tealark. Main keyword: green tea. 5 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">60.0%</span> <span class="meta">of 5, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:66.7%"></div></div><div class="rng"><span class="ok">40.0%</span> <span class="meta">of 5, 30-45%, ok</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 5, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 5, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 5, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>green tea</td><td><span class="chip">exact</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">40.0%</td></tr>
+<tr><td>all green teas</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">20.0%</td></tr>
+<tr><td>green teas</td><td><span class="chip">exact</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">20.0%</td></tr>
+<tr><td>our green tea range</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">20.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/herbal-tea/" rel="noopener noreferrer" target="_blank">/herbal-tea/</a></h3><div class="meta">Herbal Tea: Caffeine Free Blends | Tealark. Main keyword: herbal tea. 6 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">66.7%</span> <span class="meta">of 6, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 6, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 6, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 6, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 6, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>herbal tea</td><td><span class="chip">exact</span></td><td class="num">4</td><td class="num">0</td><td class="num">4</td><td class="num">66.7%</td></tr>
+<tr><td>herbal alternative</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">16.7%</td></tr>
+<tr><td>herbal blends</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">16.7%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/oolong-tea/" rel="noopener noreferrer" target="_blank">/oolong-tea/</a></h3><div class="meta">Oolong Tea: Tieguanyin, Roasted and Mountain Oolong | Tealark. Main keyword: oolong tea. 5 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">60.0%</span> <span class="meta">of 5, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:33.3%"></div></div><div class="rng"><span class="under">20.0%</span> <span class="meta">of 5, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 5, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 5, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 5, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>oolong tea</td><td><span class="chip">exact</span></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">60.0%</td></tr>
+<tr><td>oolongs</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">20.0%</td></tr>
+<tr><td>our oolong tea selection</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">20.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/teaware/" rel="noopener noreferrer" target="_blank">/teaware/</a></h3><div class="meta">Teaware: Teapots, Gaiwans and Tea Sets | Tealark. Main keyword: teaware. 6 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 6, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="ok">33.3%</span> <span class="meta">of 6, 30-45%, ok</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 6, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 6, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 6, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>teaware</td><td><span class="chip">exact</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">33.3%</td></tr>
+<tr><td>our full range</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">16.7%</td></tr>
+<tr><td>tea set</td><td><span class="chip">partial</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">16.7%</td></tr>
+<tr><td>teaware range</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">16.7%</td></tr>
+<tr><td>the full shop range</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">16.7%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/matcha/" rel="noopener noreferrer" target="_blank">/matcha/</a></h3><div class="meta">Matcha Powder: Ceremonial and Culinary | Tealark. Main keyword: matcha powder. 7 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:23.8%"></div></div><div class="rng"><span class="ok">14.3%</span> <span class="meta">of 7, 10-25%, ok</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:47.6%"></div></div><div class="rng"><span class="under">28.6%</span> <span class="meta">of 7, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 7, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:95.2%"></div></div><div class="rng"><span class="over">57.1%</span> <span class="meta">of 7, 5-15%, over</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 7, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>all our matcha</td><td><span class="chip">title</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">14.3%</td></tr>
+<tr><td>matcha green tea powder</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">14.3%</td></tr>
+<tr><td>matcha guide</td><td><span class="chip">title</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">14.3%</td></tr>
+<tr><td>matcha powder</td><td><span class="chip">exact</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">14.3%</td></tr>
+<tr><td>matcha powder range</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">14.3%</td></tr>
+<tr><td>more matcha ideas</td><td><span class="chip">title</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">14.3%</td></tr>
+<tr><td>our matcha range</td><td><span class="chip">title</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">14.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/chamomile-guide/" rel="noopener noreferrer" target="_blank">/blog/chamomile-guide/</a></h3><div class="meta">Chamomile Tea Guide | Tealark. Main keyword: chamomile tea. 1 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 1, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>chamomile</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/green-tea-benefits/" rel="noopener noreferrer" target="_blank">/blog/green-tea-benefits/</a></h3><div class="meta">Green Tea Benefits: What the Research Says | Tealark. Main keyword: green tea benefits. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:83.3%"></div></div><div class="rng"><span class="over">50.0%</span> <span class="meta">of 2, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:83.3%"></div></div><div class="rng"><span class="over">50.0%</span> <span class="meta">of 2, 30-45%, over</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>green tea benefits</td><td><span class="chip">exact</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">50.0%</td></tr>
+<tr><td>tea benefits</td><td><span class="chip">partial</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">50.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/matcha-latte-recipe/" rel="noopener noreferrer" target="_blank">/blog/matcha-latte-recipe/</a></h3><div class="meta">Matcha Latte Recipe: Hot or Iced | Tealark. Main keyword: matcha latte recipe. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:83.3%"></div></div><div class="rng"><span class="over">50.0%</span> <span class="meta">of 2, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:83.3%"></div></div><div class="rng"><span class="over">50.0%</span> <span class="meta">of 2, 30-45%, over</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>latte recipe</td><td><span class="chip">partial</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">50.0%</td></tr>
+<tr><td>matcha latte recipe</td><td><span class="chip">exact</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">50.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/gaiwan-how-to-use/" rel="noopener noreferrer" target="_blank">/blog/gaiwan-how-to-use/</a></h3><div class="meta">How to Use a Gaiwan | Tealark. Main keyword: gaiwan. 3 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">66.7%</span> <span class="meta">of 3, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="ok">33.3%</span> <span class="meta">of 3, 30-45%, ok</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 3, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>gaiwan</td><td><span class="chip">exact</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">66.7%</td></tr>
+<tr><td>gaiwan guide</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/peppermint-tea/" rel="noopener noreferrer" target="_blank">/blog/peppermint-tea/</a></h3><div class="meta">Peppermint Tea: Benefits and How to Brew | Tealark. Main keyword: peppermint tea. 1 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">100.0%</span> <span class="meta">of 1, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 1, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>peppermint tea</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/how-to-make-matcha/" rel="noopener noreferrer" target="_blank">/blog/how-to-make-matcha/</a></h3><div class="meta">How to Make Matcha at Home | Tealark. Main keyword: how to make matcha. 3 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">66.7%</span> <span class="meta">of 3, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 3, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>how to make matcha</td><td><span class="chip">exact</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">66.7%</td></tr>
+<tr><td>our step by step guide</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/sencha-guide/" rel="noopener noreferrer" target="_blank">/blog/sencha-guide/</a></h3><div class="meta">Sencha Guide: Japan&#x27;s Everyday Green Tea | Tealark. Main keyword: sencha tea. 4 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:41.7%"></div></div><div class="rng"><span class="ok">25.0%</span> <span class="meta">of 4, 10-25%, ok</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 4, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 4, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 4, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 4, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>sencha</td><td><span class="chip">other</span></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">75.0%</td></tr>
+<tr><td>sencha tea</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">25.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/yixing-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/yixing-teapot-guide/</a></h3><div class="meta">Yixing Teapot Guide: Choosing and Seasoning | Tealark. Main keyword: yixing teapot. 1 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">100.0%</span> <span class="meta">of 1, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 1, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>yixing teapots</td><td><span class="chip">exact</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/rooibos-guide/" rel="noopener noreferrer" target="_blank">/blog/rooibos-guide/</a></h3><div class="meta">Rooibos Tea Guide | Tealark. Main keyword: rooibos tea. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>rooibos</td><td><span class="chip">other</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/green-tea-brewing-temperature/" rel="noopener noreferrer" target="_blank">/blog/green-tea-brewing-temperature/</a></h3><div class="meta">Green Tea Brewing Temperature Guide | Tealark. Main keyword: green tea brewing temperature. 3 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="ok">33.3%</span> <span class="meta">of 3, 30-45%, ok</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 5-15%, over</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 3, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>brewing temperature</td><td><span class="chip">title</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>green tea brewing temperature</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>tea brewing temperature</td><td><span class="chip">partial</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">33.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/kyusu-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/kyusu-teapot-guide/</a></h3><div class="meta">Kyusu Teapot Guide: Japanese Side Handle Pots | Tealark. Main keyword: japanese teapot. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>kyusu</td><td><span class="chip">other</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/caffeine-free-tea/" rel="noopener noreferrer" target="_blank">/blog/caffeine-free-tea/</a></h3><div class="meta">Caffeine Free Tea: What to Drink Instead | Tealark. Main keyword: caffeine free tea. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:83.3%"></div></div><div class="rng"><span class="over">50.0%</span> <span class="meta">of 2, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:83.3%"></div></div><div class="rng"><span class="over">50.0%</span> <span class="meta">of 2, 30-45%, over</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>caffeine free</td><td><span class="chip">partial</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">50.0%</td></tr>
+<tr><td>caffeine free tea</td><td><span class="chip">exact</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">50.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/tieguanyin-guide/" rel="noopener noreferrer" target="_blank">/blog/tieguanyin-guide/</a></h3><div class="meta">Tieguanyin Guide: Iron Goddess Oolong | Tealark. Main keyword: tieguanyin tea. 3 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 3, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>tieguanyin</td><td><span class="chip">other</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">66.7%</td></tr>
+<tr><td>tieguanyin tea</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">33.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/matcha-caffeine/" rel="noopener noreferrer" target="_blank">/blog/matcha-caffeine/</a></h3><div class="meta">How Much Caffeine in Matcha? | Tealark. Main keyword: how much caffeine in matcha. 3 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 5-15%, over</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 3, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>how much caffeine in matcha</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>how much caffeine is in matcha</td><td><span class="chip">title</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>our caffeine guide</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/gongfu-brewing-oolong/" rel="noopener noreferrer" target="_blank">/blog/gongfu-brewing-oolong/</a></h3><div class="meta">Gongfu Brewing for Oolong Tea | Tealark. Main keyword: how to brew oolong tea. 3 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="ok">33.3%</span> <span class="meta">of 3, 30-45%, ok</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 3, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>gongfu cha oolong</td><td><span class="chip">partial</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>gongfu method</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>how to brew oolong tea</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">33.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/ceremonial-vs-culinary-matcha/" rel="noopener noreferrer" target="_blank">/blog/ceremonial-vs-culinary-matcha/</a></h3><div class="meta">Ceremonial vs Culinary Matcha: What Is the Difference? | Tealark. Main keyword: ceremonial grade matcha. 3 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="ok">33.3%</span> <span class="meta">of 3, 30-45%, ok</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 5-15%, over</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 3, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>ceremonial grade matcha</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>Ceremonial vs Culinary Matcha</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>ceremonial vs culinary matcha: the difference</td><td><span class="chip">title</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/matcha-whisk-guide/" rel="noopener noreferrer" target="_blank">/blog/matcha-whisk-guide/</a></h3><div class="meta">Matcha Whisk Guide: Choosing and Caring for a Chasen | Tealark. Main keyword: matcha whisk. 3 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="over">33.3%</span> <span class="meta">of 3, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:55.6%"></div></div><div class="rng"><span class="ok">33.3%</span> <span class="meta">of 3, 20-35%, ok</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 3, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 3, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>bamboo whisk</td><td><span class="chip">related</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>bamboo whisk guide</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">33.3%</td></tr>
+<tr><td>matcha whisk</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">33.3%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/tea-kettle-temperature/" rel="noopener noreferrer" target="_blank">/blog/tea-kettle-temperature/</a></h3><div class="meta">Tea Kettle with Temperature Control: Is It Worth It? | Tealark. Main keyword: tea kettle with temperature control. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:83.3%"></div></div><div class="rng"><span class="over">50.0%</span> <span class="meta">of 2, 30-45%, over</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>our gear notes</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">50.0%</td></tr>
+<tr><td>variable temperature kettle</td><td><span class="chip">partial</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">50.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/gyokuro-guide/" rel="noopener noreferrer" target="_blank">/blog/gyokuro-guide/</a></h3><div class="meta">Gyokuro Guide: Shade Grown Green Tea | Tealark. Main keyword: gyokuro tea. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:83.3%"></div></div><div class="rng"><span class="over">50.0%</span> <span class="meta">of 2, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>gyokuro</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">50.0%</td></tr>
+<tr><td>gyokuro tea</td><td><span class="chip">exact</span></td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">50.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/roasted-oolong/" rel="noopener noreferrer" target="_blank">/blog/roasted-oolong/</a></h3><div class="meta">Roasted Oolong Tea: Dark Roast Guide | Tealark. Main keyword: roasted oolong tea. 4 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 4, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">75.0%</span> <span class="meta">of 4, 30-45%, over</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 4, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:41.7%"></div></div><div class="rng"><span class="over">25.0%</span> <span class="meta">of 4, 5-15%, over</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 4, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>roasted oolong</td><td><span class="chip">partial</span></td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td class="num">75.0%</td></tr>
+<tr><td>roasted oolong guide</td><td><span class="chip">title</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">25.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/oolong-vs-green-tea/" rel="noopener noreferrer" target="_blank">/blog/oolong-vs-green-tea/</a></h3><div class="meta">Oolong vs Green Tea: Which Should You Drink? | Tealark. Main keyword: oolong vs green tea. 1 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">100.0%</span> <span class="meta">of 1, 10-25%, over</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 1, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>oolong vs green tea</td><td><span class="chip">exact</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/" rel="noopener noreferrer" target="_blank">/</a></h3><div class="meta">Tealark | Loose Leaf Tea Online. Main keyword: loose leaf tea online. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">100.0%</span> <span class="meta">of 2, 5-15%, over</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>Tealark home page</td><td><span class="chip">branded</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/shop/starter-teaware-set/" rel="noopener noreferrer" target="_blank">/shop/starter-teaware-set/</a></h3><div class="meta">Starter Teaware Set | Tealark. Main keyword: tea starter set. 1 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">100.0%</span> <span class="meta">of 1, 30-45%, over</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 1, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>starter set</td><td><span class="chip">partial</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/faq/" rel="noopener noreferrer" target="_blank">/faq/</a></h3><div class="meta">Tea Questions and Answers | Tealark. Main keyword: how to store loose leaf tea. 1 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 20-35%, under</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 1, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 1, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>how to make matcha FAQ</td><td><span class="chip">other</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/shop/ceremonial-matcha-50g/" rel="noopener noreferrer" target="_blank">/shop/ceremonial-matcha-50g/</a></h3><div class="meta">Ceremonial Matcha 50g Tin | Tealark. Main keyword: buy ceremonial matcha. 2 body inlinks after the new links.</div>
+<div class="mix">
+<div>exact</div><div class="track"><div class="band" style="left:16.7%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 10-25%, under</span></div>
+<div>partial</div><div class="track"><div class="band" style="left:50.0%;width:25.0%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 30-45%, under</span></div>
+<div>related</div><div class="track"><div class="band" style="left:33.3%;width:25.0%"></div><div class="fill" style="width:100.0%"></div></div><div class="rng"><span class="over">100.0%</span> <span class="meta">of 2, 20-35%, over</span></div>
+<div>title / branded</div><div class="track"><div class="band" style="left:8.3%;width:16.7%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="under">0.0%</span> <span class="meta">of 2, 5-15%, under</span></div>
+<div>generic</div><div class="track"><div class="band" style="left:0.0%;width:1.3%"></div><div class="fill" style="width:0.0%"></div></div><div class="rng"><span class="ok">0.0%</span> <span class="meta">of 2, 0%, ok</span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Anchor text</th><th>Type</th><th class="num">Existing</th><th class="num">New</th><th class="num">Total</th><th class="num">Share</th></tr></thead><tbody>
+<tr><td>50g tin</td><td><span class="chip">related</span></td><td class="num">2</td><td class="num">0</td><td class="num">2</td><td class="num">100.0%</td></tr>
+</tbody></table></div></div>
+</section>
+<section class="panel" id="terms"><h2>Related terms</h2>
+<p class="note">Often called "LSI keywords". These come from your own Search Console queries and from other pages in the same cluster. Suggested ranges are rules of thumb: main keyword max(2, words/300) to max(3, words/150) uses, related term 1 to max(2, words/400) uses.</p>
+<div class="card"><h3><a class="url" href="https://www.example.com/green-tea/" rel="noopener noreferrer" target="_blank">/green-tea/</a></h3><div class="meta">Main keyword: green tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>green tea</td><td>main</td><td>Search Console</td><td class="num">4</td><td class="num">2 to 3</td><td><span class="chip over">over</span></td></tr>
+<tr><td>gyokuro</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>sencha</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gyokuro tea</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>temperature</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>sencha tea</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/herbal-tea/" rel="noopener noreferrer" target="_blank">/herbal-tea/</a></h3><div class="meta">Main keyword: herbal tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>herbal tea</td><td>main</td><td>Search Console</td><td class="num">3</td><td class="num">2 to 3</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>rooibos</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>peppermint</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>chamomile</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>caffeine free tea</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/oolong-tea/" rel="noopener noreferrer" target="_blank">/oolong-tea/</a></h3><div class="meta">Main keyword: oolong tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>oolong tea</td><td>main</td><td>Search Console</td><td class="num">2</td><td class="num">2 to 3</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gongfu</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>tieguanyin</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>mountain gardens</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>mountain gardens give</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/teaware/" rel="noopener noreferrer" target="_blank">/teaware/</a></h3><div class="meta">Main keyword: teaware</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>teaware</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>tea set</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>teapot</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gaiwan</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>yixing teapot</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>loose leaf teapot</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/matcha/" rel="noopener noreferrer" target="_blank">/matcha/</a></h3><div class="meta">Main keyword: matcha powder</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>matcha powder</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>whisk</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>grade</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>latte</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>ceremonial</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>ceremonial grade</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>ceremonial grade matcha</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>recipe</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>culinary matcha</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/chamomile-guide/" rel="noopener noreferrer" target="_blank">/blog/chamomile-guide/</a></h3><div class="meta">Main keyword: chamomile tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>chamomile tea</td><td>main</td><td>Search Console</td><td class="num">3</td><td class="num">2 to 3</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>chamomile tea benefits</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>rooibos</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>chamomile tea help</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>tea help sleep</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>peppermint</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/green-tea-benefits/" rel="noopener noreferrer" target="_blank">/blog/green-tea-benefits/</a></h3><div class="meta">Main keyword: green tea benefits</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>green tea benefits</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>green tea antioxidants</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gyokuro</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>temperature</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>sencha</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/matcha-latte-recipe/" rel="noopener noreferrer" target="_blank">/blog/matcha-latte-recipe/</a></h3><div class="meta">Main keyword: matcha latte recipe</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>matcha latte recipe</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>iced matcha latte</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>whisk</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>grade</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>ceremonial</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>culinary</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>bamboo</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/gaiwan-how-to-use/" rel="noopener noreferrer" target="_blank">/blog/gaiwan-how-to-use/</a></h3><div class="meta">Main keyword: gaiwan</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>gaiwan</td><td>main</td><td>Search Console</td><td class="num">2</td><td class="num">2 to 3</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>teapot</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>yixing</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>kyusu</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/peppermint-tea/" rel="noopener noreferrer" target="_blank">/blog/peppermint-tea/</a></h3><div class="meta">Main keyword: peppermint tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>peppermint tea</td><td>main</td><td>Search Console</td><td class="num">2</td><td class="num">2 to 3</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>peppermint tea benefits</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>rooibos</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>chamomile</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/how-to-make-matcha/" rel="noopener noreferrer" target="_blank">/blog/how-to-make-matcha/</a></h3><div class="meta">Main keyword: how to make matcha</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>how to make matcha</td><td>main</td><td>Search Console</td><td class="num">2</td><td class="num">2 to 3</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>whisk</td><td>related</td><td>Search Console + Cluster pages</td><td class="num">5</td><td class="num">1 to 2</td><td><span class="chip over">over</span></td></tr>
+<tr><td>home</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>grade</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>latte</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>ceremonial</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>culinary</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>recipe</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>matcha whisk</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>bamboo whisk</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/sencha-guide/" rel="noopener noreferrer" target="_blank">/blog/sencha-guide/</a></h3><div class="meta">Main keyword: sencha tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>sencha tea</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>sencha green tea</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gyokuro</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>temperature</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/yixing-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/yixing-teapot-guide/</a></h3><div class="meta">Main keyword: yixing teapot</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>yixing teapot</td><td>main</td><td>Search Console</td><td class="num">2</td><td class="num">2 to 3</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>yixing clay teapot</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gaiwan</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>season yixing teapot</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>warm clay</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>thick clay holds</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/rooibos-guide/" rel="noopener noreferrer" target="_blank">/blog/rooibos-guide/</a></h3><div class="meta">Main keyword: rooibos tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>rooibos tea</td><td>main</td><td>Search Console</td><td class="num">39</td><td class="num">2 to 3</td><td><span class="chip over">over</span></td></tr>
+<tr><td>red bush tea</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>chamomile</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>peppermint</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/green-tea-brewing-temperature/" rel="noopener noreferrer" target="_blank">/blog/green-tea-brewing-temperature/</a></h3><div class="meta">Main keyword: green tea brewing temperature</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>green tea brewing temperature</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>water temperature</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>sencha</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>gyokuro</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/kyusu-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/kyusu-teapot-guide/</a></h3><div class="meta">Main keyword: japanese teapot</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>japanese teapot</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>kyusu teapot</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gaiwan</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>yixing teapot</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/caffeine-free-tea/" rel="noopener noreferrer" target="_blank">/blog/caffeine-free-tea/</a></h3><div class="meta">Main keyword: caffeine free tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>caffeine free tea</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>best decaf tea</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>rooibos</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>chamomile</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>peppermint</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/tieguanyin-guide/" rel="noopener noreferrer" target="_blank">/blog/tieguanyin-guide/</a></h3><div class="meta">Main keyword: tieguanyin tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>tieguanyin tea</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>tie guan yin</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>mountain</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>roast</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>iron goddess tea</td><td>related</td><td>Search Console</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>gongfu</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/matcha-caffeine/" rel="noopener noreferrer" target="_blank">/blog/matcha-caffeine/</a></h3><div class="meta">Main keyword: how much caffeine in matcha</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>how much caffeine in matcha</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>coffee caffeine</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>whisk</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>ceremonial</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>latte</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>grade</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>recipe</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>culinary</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>bamboo</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/gongfu-brewing-oolong/" rel="noopener noreferrer" target="_blank">/blog/gongfu-brewing-oolong/</a></h3><div class="meta">Main keyword: how to brew oolong tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>how to brew oolong tea</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>gongfu cha oolong</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>mountain</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>tieguanyin</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>roast</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/ceremonial-vs-culinary-matcha/" rel="noopener noreferrer" target="_blank">/blog/ceremonial-vs-culinary-matcha/</a></h3><div class="meta">Main keyword: ceremonial grade matcha</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>ceremonial grade matcha</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>culinary</td><td>related</td><td>Search Console</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>culinary matcha</td><td>related</td><td>Search Console + Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>whisk</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>latte</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>recipe</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>culinary grade matcha</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>bamboo</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>ceremonial matcha</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>read ceremonial</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/matcha-whisk-guide/" rel="noopener noreferrer" target="_blank">/blog/matcha-whisk-guide/</a></h3><div class="meta">Main keyword: matcha whisk</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>matcha whisk</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>bamboo whisk</td><td>related</td><td>Search Console + Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>grade</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>ceremonial</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>latte</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>chasen</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>culinary</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>recipe</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/tea-kettle-temperature/" rel="noopener noreferrer" target="_blank">/blog/tea-kettle-temperature/</a></h3><div class="meta">Main keyword: tea kettle with temperature control</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>tea kettle with temperature control</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>variable temperature kettle</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>teapot</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gaiwan</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>yixing</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>kyusu</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/gyokuro-guide/" rel="noopener noreferrer" target="_blank">/blog/gyokuro-guide/</a></h3><div class="meta">Main keyword: gyokuro tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>gyokuro tea</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>sencha</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>temperature</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/roasted-oolong/" rel="noopener noreferrer" target="_blank">/blog/roasted-oolong/</a></h3><div class="meta">Main keyword: roasted oolong tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>roasted oolong tea</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>dark roast oolong</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gongfu</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>mountain</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>tieguanyin</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/blog/oolong-vs-green-tea/" rel="noopener noreferrer" target="_blank">/blog/oolong-vs-green-tea/</a></h3><div class="meta">Main keyword: oolong vs green tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>oolong vs green tea</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>oolong healthier</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gongfu</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>mountain</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>tieguanyin</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>roast</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/" rel="noopener noreferrer" target="_blank">/</a></h3><div class="meta">Main keyword: loose leaf tea online</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>loose leaf tea online</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/shop/starter-teaware-set/" rel="noopener noreferrer" target="_blank">/shop/starter-teaware-set/</a></h3><div class="meta">Main keyword: tea starter set</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>tea starter set</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>cups set</td><td>related</td><td>Search Console</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>teapot</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>gaiwan</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>yixing</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>kyusu</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>yixing teapot</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/faq/" rel="noopener noreferrer" target="_blank">/faq/</a></h3><div class="meta">Main keyword: how to store loose leaf tea</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>how to store loose leaf tea</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3><a class="url" href="https://www.example.com/shop/ceremonial-matcha-50g/" rel="noopener noreferrer" target="_blank">/shop/ceremonial-matcha-50g/</a></h3><div class="meta">Main keyword: buy ceremonial matcha</div><div class="scroll"><table><thead><tr><th>Term</th><th>Role</th><th>Source</th><th class="num">Now</th><th class="num">Suggested</th><th>Status</th></tr></thead><tbody>
+<tr><td>buy ceremonial matcha</td><td>main</td><td>Search Console</td><td class="num">1</td><td class="num">2 to 3</td><td><span class="chip under">under</span></td></tr>
+<tr><td>whisk</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>grade</td><td>related</td><td>Cluster pages</td><td class="num">2</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>latte</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>recipe</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>bamboo</td><td>related</td><td>Cluster pages</td><td class="num">0</td><td class="num">1 to 2</td><td><span class="chip missing">missing</span></td></tr>
+<tr><td>ceremonial grade</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>ceremonial grade matcha</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+<tr><td>50g tin</td><td>related</td><td>Cluster pages</td><td class="num">1</td><td class="num">1 to 2</td><td><span class="chip ok">ok</span></td></tr>
+</tbody></table></div></div>
+</section>
+<section class="panel" id="clusters"><h2>Clusters</h2>
+<p class="note">Pages are grouped by how similar their search queries, titles and body text are (cosine similarity of at least 0.22). The hub is the page with the most impressions. A person should check each cluster and each hub.</p>
+<div class="card"><h3>Cluster 1: gyokuro sencha</h3><div class="meta">Hub: <a class="url" href="https://www.example.com/green-tea/" rel="noopener noreferrer" target="_blank">/green-tea/</a>. 5 pages, 0 link gaps, 0 orphans. Average share of body inlinks from other clusters: 17.3%.</div>
+<div class="scroll"><table><thead><tr><th>Page</th><th>Role</th><th class="num">Body inlinks</th><th class="num">From other clusters</th><th>Flags</th></tr></thead><tbody>
+<tr><td><a class="url" href="https://www.example.com/blog/green-tea-benefits/" rel="noopener noreferrer" target="_blank">/blog/green-tea-benefits/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/green-tea-brewing-temperature/" rel="noopener noreferrer" target="_blank">/blog/green-tea-brewing-temperature/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/gyokuro-guide/" rel="noopener noreferrer" target="_blank">/blog/gyokuro-guide/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/sencha-guide/" rel="noopener noreferrer" target="_blank">/blog/sencha-guide/</a></td><td>spoke</td><td class="num">3</td><td class="num">66.7%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/green-tea/" rel="noopener noreferrer" target="_blank">/green-tea/</a></td><td>hub</td><td class="num">5</td><td class="num">20.0%</td><td>-</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>Cluster 2: matcha powder</h3><div class="meta">Hub: <a class="url" href="https://www.example.com/matcha/" rel="noopener noreferrer" target="_blank">/matcha/</a>. 7 pages, 0 link gaps, 0 orphans. Average share of body inlinks from other clusters: 2.0%.</div>
+<div class="scroll"><table><thead><tr><th>Page</th><th>Role</th><th class="num">Body inlinks</th><th class="num">From other clusters</th><th>Flags</th></tr></thead><tbody>
+<tr><td><a class="url" href="https://www.example.com/blog/ceremonial-vs-culinary-matcha/" rel="noopener noreferrer" target="_blank">/blog/ceremonial-vs-culinary-matcha/</a></td><td>spoke</td><td class="num">2</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/how-to-make-matcha/" rel="noopener noreferrer" target="_blank">/blog/how-to-make-matcha/</a></td><td>spoke</td><td class="num">3</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/matcha-caffeine/" rel="noopener noreferrer" target="_blank">/blog/matcha-caffeine/</a></td><td>spoke</td><td class="num">2</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/matcha-latte-recipe/" rel="noopener noreferrer" target="_blank">/blog/matcha-latte-recipe/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/matcha-whisk-guide/" rel="noopener noreferrer" target="_blank">/blog/matcha-whisk-guide/</a></td><td>spoke</td><td class="num">2</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/matcha/" rel="noopener noreferrer" target="_blank">/matcha/</a></td><td>hub</td><td class="num">7</td><td class="num">14.3%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/shop/ceremonial-matcha-50g/" rel="noopener noreferrer" target="_blank">/shop/ceremonial-matcha-50g/</a></td><td>spoke</td><td class="num">2</td><td class="num">0.0%</td><td>-</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>Cluster 3: herbal herbs</h3><div class="meta">Hub: <a class="url" href="https://www.example.com/herbal-tea/" rel="noopener noreferrer" target="_blank">/herbal-tea/</a>. 5 pages, 1 link gaps, 1 orphans. Average share of body inlinks from other clusters: 8.3%.</div>
+<div class="scroll"><table><thead><tr><th>Page</th><th>Role</th><th class="num">Body inlinks</th><th class="num">From other clusters</th><th>Flags</th></tr></thead><tbody>
+<tr><td><a class="url" href="https://www.example.com/blog/caffeine-free-tea/" rel="noopener noreferrer" target="_blank">/blog/caffeine-free-tea/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/chamomile-guide/" rel="noopener noreferrer" target="_blank">/blog/chamomile-guide/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/peppermint-tea/" rel="noopener noreferrer" target="_blank">/blog/peppermint-tea/</a></td><td>spoke</td><td class="num">0</td><td class="num">-</td><td><span class="chip over">orphan</span> <span class="chip over">hub does not link here</span></td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/rooibos-guide/" rel="noopener noreferrer" target="_blank">/blog/rooibos-guide/</a></td><td>spoke</td><td class="num">2</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/herbal-tea/" rel="noopener noreferrer" target="_blank">/herbal-tea/</a></td><td>hub</td><td class="num">6</td><td class="num">33.3%</td><td>-</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>Cluster 4: teapot teaware</h3><div class="meta">Hub: <a class="url" href="https://www.example.com/teaware/" rel="noopener noreferrer" target="_blank">/teaware/</a>. 6 pages, 2 link gaps, 0 orphans. Average share of body inlinks from other clusters: 25.6%.</div>
+<div class="scroll"><table><thead><tr><th>Page</th><th>Role</th><th class="num">Body inlinks</th><th class="num">From other clusters</th><th>Flags</th></tr></thead><tbody>
+<tr><td><a class="url" href="https://www.example.com/blog/gaiwan-how-to-use/" rel="noopener noreferrer" target="_blank">/blog/gaiwan-how-to-use/</a></td><td>spoke</td><td class="num">3</td><td class="num">33.3%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/kyusu-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/kyusu-teapot-guide/</a></td><td>spoke</td><td class="num">2</td><td class="num">0.0%</td><td><span class="chip over">no link to hub</span></td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/tea-kettle-temperature/" rel="noopener noreferrer" target="_blank">/blog/tea-kettle-temperature/</a></td><td>spoke</td><td class="num">1</td><td class="num">100.0%</td><td><span class="chip over">hub does not link here</span></td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/yixing-teapot-guide/" rel="noopener noreferrer" target="_blank">/blog/yixing-teapot-guide/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/shop/starter-teaware-set/" rel="noopener noreferrer" target="_blank">/shop/starter-teaware-set/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/teaware/" rel="noopener noreferrer" target="_blank">/teaware/</a></td><td>hub</td><td class="num">5</td><td class="num">20.0%</td><td>-</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>Cluster 5: oolong roasted</h3><div class="meta">Hub: <a class="url" href="https://www.example.com/oolong-tea/" rel="noopener noreferrer" target="_blank">/oolong-tea/</a>. 5 pages, 0 link gaps, 0 orphans. Average share of body inlinks from other clusters: 4.0%.</div>
+<div class="scroll"><table><thead><tr><th>Page</th><th>Role</th><th class="num">Body inlinks</th><th class="num">From other clusters</th><th>Flags</th></tr></thead><tbody>
+<tr><td><a class="url" href="https://www.example.com/blog/gongfu-brewing-oolong/" rel="noopener noreferrer" target="_blank">/blog/gongfu-brewing-oolong/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/oolong-vs-green-tea/" rel="noopener noreferrer" target="_blank">/blog/oolong-vs-green-tea/</a></td><td>spoke</td><td class="num">1</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/roasted-oolong/" rel="noopener noreferrer" target="_blank">/blog/roasted-oolong/</a></td><td>spoke</td><td class="num">4</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/blog/tieguanyin-guide/" rel="noopener noreferrer" target="_blank">/blog/tieguanyin-guide/</a></td><td>spoke</td><td class="num">2</td><td class="num">0.0%</td><td>-</td></tr>
+<tr><td><a class="url" href="https://www.example.com/oolong-tea/" rel="noopener noreferrer" target="_blank">/oolong-tea/</a></td><td>hub</td><td class="num">5</td><td class="num">20.0%</td><td>-</td></tr>
+</tbody></table></div></div>
+</section>
+<section class="panel" id="how"><h2>How it works</h2><ol class="how">
+<li><b>Match.</b> Search Console rows are summed per query and page (position weighted by impressions). URLs are normalised: http and https, www, trailing slash, #fragment and utm_ parameters count as one page. noindex pages and pages with a status other than 200 are never a source or a target.</li>
+<li><b>Query ownership.</b> The owner of a query is the page with the most clicks for it (then impressions, then best position). A query can be an anchor or target term only for its owner. This avoids pointing two pages at the same phrase.</li>
+<li><b>Targets.</b> A target is a page that owns at least one query with an average position in the band (default 4 to 20) and enough impressions (default 50). Opportunity = sum of impressions x (1 - (position - 1) / 30). Top 50 targets are kept. Brand queries are ignored.</li>
+<li><b>Related terms.</b> 1 to 3 word phrases from the target's own queries and from high TF-IDF phrases on other pages in its cluster that are rare elsewhere. Top 12 are kept. Counts use word boundaries and ignore a plural s. Ranges: main keyword max(2, words/300) to max(3, words/150); related term 1 to max(2, words/400). "over" can mean keyword stuffing.</li>
+<li><b>Link graph and PageRank.</b> Body links count 1.0 and boilerplate links (menu, header, footer, sidebar) count 0.2. Self links are ignored and several links from one page to another count once. Damping 0.85, 50 iterations, pages with no outlinks spread their score evenly. It is a model of your internal links only.</li>
+<li><b>Clusters and hubs.</b> Each page gets a vector from its owned queries (weight 1.0), title and h1 (weight 0.5) and its top 60 body TF-IDF terms (weight 2.0). Pages with cosine similarity of at least 0.22 are linked, and connected groups are clusters. The hub is the page with the most impressions. Spokes should link to the hub in the body, and the hub should link to its spokes. An orphan has no body inlinks.</li>
+<li><b>Link suggestions.</b> For each target, every other indexable page that has no body link to it is searched for a sentence that already contains an anchor candidate: exact (main keyword), partial (other owned queries, or the main keyword with one word dropped), related (a related term of 2+ words) or title (the h1 or title, or a 2 to 4 word piece). The match must be a whole word, must not overlap text that is already a link, and prefers paragraphs over headings. Generic anchors (click here, read more) are never used. Score = (relevance x 0.5 + source PageRank x 0.3 + same-cluster 0.2) x target opportunity share. Selection is greedy: at most 3 new links per source page and 8 per target page (heuristics).</li>
+<li><b>Anchor mix.</b> Existing body anchors to the target are counted and classified. A suggestion is skipped in favour of the next anchor type when it would push a type above its upper bound (exact 25%, partial 45%, related 35%, title or branded 15%, generic 0%) or one anchor text above 30%. The bounds always let the first anchor of a type through.</li>
+<li><b>Hub gaps.</b> Spoke to hub and hub to spoke gaps go through the same anchor search. When no sentence mentions the anchor, the row is marked <i>needs new sentence</i> and gives the anchor to use.</li>
+</ol>
+<p class="note">None of the numbers above are Google rules. "LSI keywords" is the popular name for related terms. Google does not use latent semantic indexing. These terms come from your own queries and your own cluster pages. This report has only been run on made-up data.</p>
+</section>
+<footer>internal-link-finder 1.0.0. One offline file: no scripts from the web, no fonts to download.</footer>
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button')), panels=[].slice.call(document.querySelectorAll('.panel'));
+  document.documentElement.className+=' js';
+  function show(id){
+    tabs.forEach(function(b){b.setAttribute('aria-selected', b.dataset.tab===id ? 'true':'false');});
+    panels.forEach(function(p){p.hidden = p.id!==id;});
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab);});});
+  var start=(location.hash||'').slice(1);
+  show(tabs.some(function(b){return b.dataset.tab===start;})?start:'summary');
+  var sel=document.getElementById('filter-target'), q=document.getElementById('filter-text');
+  function filt(){
+    var t=sel?sel.value:'', s=(q?q.value:'').toLowerCase(), n=0;
+    [].slice.call(document.querySelectorAll('#plan-body tr')).forEach(function(r){
+      var ok=(!t||r.dataset.target===t)&&(!s||r.textContent.toLowerCase().indexOf(s)>-1);
+      r.hidden=!ok; if(ok)n++;
+    });
+    var c=document.getElementById('plan-count'); if(c)c.textContent=n+' suggestions shown';
+  }
+  if(sel)sel.addEventListener('change',filt); if(q)q.addEventListener('input',filt);
+})();
+</script>
+</body>
+</html>

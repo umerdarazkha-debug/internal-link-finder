@@ -1,0 +1,37 @@
+cluster_id,cluster_name,hub,row_type,page,detail,suggestion,cross_cluster_share_pct
+1,gyokuro sencha,https://www.example.com/green-tea/,summary,,"5 pages, 0 link gaps, 0 orphans",,17.3
+1,gyokuro sencha,https://www.example.com/green-tea/,cross_cluster_share,https://www.example.com/blog/green-tea-benefits/,share of body inlinks from outside the cluster,,0.0
+1,gyokuro sencha,https://www.example.com/green-tea/,cross_cluster_share,https://www.example.com/blog/green-tea-brewing-temperature/,share of body inlinks from outside the cluster,,0.0
+1,gyokuro sencha,https://www.example.com/green-tea/,cross_cluster_share,https://www.example.com/blog/gyokuro-guide/,share of body inlinks from outside the cluster,,0.0
+1,gyokuro sencha,https://www.example.com/green-tea/,cross_cluster_share,https://www.example.com/blog/sencha-guide/,share of body inlinks from outside the cluster,,66.7
+1,gyokuro sencha,https://www.example.com/green-tea/,cross_cluster_share,https://www.example.com/green-tea/,share of body inlinks from outside the cluster,,20.0
+2,matcha powder,https://www.example.com/matcha/,summary,,"7 pages, 0 link gaps, 0 orphans",,2.0
+2,matcha powder,https://www.example.com/matcha/,cross_cluster_share,https://www.example.com/blog/ceremonial-vs-culinary-matcha/,share of body inlinks from outside the cluster,,0.0
+2,matcha powder,https://www.example.com/matcha/,cross_cluster_share,https://www.example.com/blog/how-to-make-matcha/,share of body inlinks from outside the cluster,,0.0
+2,matcha powder,https://www.example.com/matcha/,cross_cluster_share,https://www.example.com/blog/matcha-caffeine/,share of body inlinks from outside the cluster,,0.0
+2,matcha powder,https://www.example.com/matcha/,cross_cluster_share,https://www.example.com/blog/matcha-latte-recipe/,share of body inlinks from outside the cluster,,0.0
+2,matcha powder,https://www.example.com/matcha/,cross_cluster_share,https://www.example.com/blog/matcha-whisk-guide/,share of body inlinks from outside the cluster,,0.0
+2,matcha powder,https://www.example.com/matcha/,cross_cluster_share,https://www.example.com/matcha/,share of body inlinks from outside the cluster,,14.3
+2,matcha powder,https://www.example.com/matcha/,cross_cluster_share,https://www.example.com/shop/ceremonial-matcha-50g/,share of body inlinks from outside the cluster,,0.0
+3,herbal herbs,https://www.example.com/herbal-tea/,summary,,"5 pages, 1 link gaps, 1 orphans",,8.3
+3,herbal herbs,https://www.example.com/herbal-tea/,hub_missing_spoke_link,https://www.example.com/blog/peppermint-tea/,hub has no body link to this spoke,"anchor ""peppermint tea"" (needs a new sentence)",
+3,herbal herbs,https://www.example.com/herbal-tea/,orphan,https://www.example.com/blog/peppermint-tea/,no body inlinks,,
+3,herbal herbs,https://www.example.com/herbal-tea/,cross_cluster_share,https://www.example.com/blog/caffeine-free-tea/,share of body inlinks from outside the cluster,,0.0
+3,herbal herbs,https://www.example.com/herbal-tea/,cross_cluster_share,https://www.example.com/blog/chamomile-guide/,share of body inlinks from outside the cluster,,0.0
+3,herbal herbs,https://www.example.com/herbal-tea/,cross_cluster_share,https://www.example.com/blog/rooibos-guide/,share of body inlinks from outside the cluster,,0.0
+3,herbal herbs,https://www.example.com/herbal-tea/,cross_cluster_share,https://www.example.com/herbal-tea/,share of body inlinks from outside the cluster,,33.3
+4,teapot teaware,https://www.example.com/teaware/,summary,,"6 pages, 2 link gaps, 0 orphans",,25.6
+4,teapot teaware,https://www.example.com/teaware/,spoke_missing_hub_link,https://www.example.com/blog/kyusu-teapot-guide/,spoke has no body link to the hub,"anchor ""tea set"" (needs a new sentence)",
+4,teapot teaware,https://www.example.com/teaware/,hub_missing_spoke_link,https://www.example.com/blog/tea-kettle-temperature/,hub has no body link to this spoke,"anchor ""variable temperature kettle""",
+4,teapot teaware,https://www.example.com/teaware/,cross_cluster_share,https://www.example.com/blog/gaiwan-how-to-use/,share of body inlinks from outside the cluster,,33.3
+4,teapot teaware,https://www.example.com/teaware/,cross_cluster_share,https://www.example.com/blog/kyusu-teapot-guide/,share of body inlinks from outside the cluster,,0.0
+4,teapot teaware,https://www.example.com/teaware/,cross_cluster_share,https://www.example.com/blog/tea-kettle-temperature/,share of body inlinks from outside the cluster,,100.0
+4,teapot teaware,https://www.example.com/teaware/,cross_cluster_share,https://www.example.com/blog/yixing-teapot-guide/,share of body inlinks from outside the cluster,,0.0
+4,teapot teaware,https://www.example.com/teaware/,cross_cluster_share,https://www.example.com/shop/starter-teaware-set/,share of body inlinks from outside the cluster,,0.0
+4,teapot teaware,https://www.example.com/teaware/,cross_cluster_share,https://www.example.com/teaware/,share of body inlinks from outside the cluster,,20.0
+5,oolong roasted,https://www.example.com/oolong-tea/,summary,,"5 pages, 0 link gaps, 0 orphans",,4.0
+5,oolong roasted,https://www.example.com/oolong-tea/,cross_cluster_share,https://www.example.com/blog/gongfu-brewing-oolong/,share of body inlinks from outside the cluster,,0.0
+5,oolong roasted,https://www.example.com/oolong-tea/,cross_cluster_share,https://www.example.com/blog/oolong-vs-green-tea/,share of body inlinks from outside the cluster,,0.0
+5,oolong roasted,https://www.example.com/oolong-tea/,cross_cluster_share,https://www.example.com/blog/roasted-oolong/,share of body inlinks from outside the cluster,,0.0
+5,oolong roasted,https://www.example.com/oolong-tea/,cross_cluster_share,https://www.example.com/blog/tieguanyin-guide/,share of body inlinks from outside the cluster,,0.0
+5,oolong roasted,https://www.example.com/oolong-tea/,cross_cluster_share,https://www.example.com/oolong-tea/,share of body inlinks from outside the cluster,,20.0

@@ -1,0 +1,171 @@
+target_url,main_keyword,term,role,source,current_count,suggested_min,suggested_max,status
+https://www.example.com/green-tea/,green tea,green tea,main,Search Console,4,2,3,over
+https://www.example.com/green-tea/,green tea,gyokuro,related,Cluster pages,1,1,2,ok
+https://www.example.com/green-tea/,green tea,sencha,related,Cluster pages,2,1,2,ok
+https://www.example.com/green-tea/,green tea,gyokuro tea,related,Cluster pages,0,1,2,missing
+https://www.example.com/green-tea/,green tea,temperature,related,Cluster pages,1,1,2,ok
+https://www.example.com/green-tea/,green tea,sencha tea,related,Cluster pages,0,1,2,missing
+https://www.example.com/herbal-tea/,herbal tea,herbal tea,main,Search Console,3,2,3,ok
+https://www.example.com/herbal-tea/,herbal tea,rooibos,related,Cluster pages,1,1,2,ok
+https://www.example.com/herbal-tea/,herbal tea,peppermint,related,Cluster pages,0,1,2,missing
+https://www.example.com/herbal-tea/,herbal tea,chamomile,related,Cluster pages,2,1,2,ok
+https://www.example.com/herbal-tea/,herbal tea,caffeine free tea,related,Cluster pages,1,1,2,ok
+https://www.example.com/oolong-tea/,oolong tea,oolong tea,main,Search Console,2,2,3,ok
+https://www.example.com/oolong-tea/,oolong tea,gongfu,related,Cluster pages,1,1,2,ok
+https://www.example.com/oolong-tea/,oolong tea,tieguanyin,related,Cluster pages,1,1,2,ok
+https://www.example.com/oolong-tea/,oolong tea,mountain gardens,related,Cluster pages,1,1,2,ok
+https://www.example.com/oolong-tea/,oolong tea,mountain gardens give,related,Cluster pages,0,1,2,missing
+https://www.example.com/teaware/,teaware,teaware,main,Search Console,1,2,3,under
+https://www.example.com/teaware/,teaware,tea set,related,Search Console,1,1,2,ok
+https://www.example.com/teaware/,teaware,teapot,related,Cluster pages,2,1,2,ok
+https://www.example.com/teaware/,teaware,gaiwan,related,Cluster pages,1,1,2,ok
+https://www.example.com/teaware/,teaware,yixing teapot,related,Cluster pages,1,1,2,ok
+https://www.example.com/teaware/,teaware,loose leaf teapot,related,Search Console,1,1,2,ok
+https://www.example.com/matcha/,matcha powder,matcha powder,main,Search Console,1,2,3,under
+https://www.example.com/matcha/,matcha powder,whisk,related,Cluster pages,1,1,2,ok
+https://www.example.com/matcha/,matcha powder,grade,related,Cluster pages,1,1,2,ok
+https://www.example.com/matcha/,matcha powder,latte,related,Cluster pages,1,1,2,ok
+https://www.example.com/matcha/,matcha powder,ceremonial,related,Cluster pages,2,1,2,ok
+https://www.example.com/matcha/,matcha powder,ceremonial grade,related,Cluster pages,0,1,2,missing
+https://www.example.com/matcha/,matcha powder,ceremonial grade matcha,related,Cluster pages,0,1,2,missing
+https://www.example.com/matcha/,matcha powder,recipe,related,Cluster pages,1,1,2,ok
+https://www.example.com/matcha/,matcha powder,culinary matcha,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/chamomile-guide/,chamomile tea,chamomile tea,main,Search Console,3,2,3,ok
+https://www.example.com/blog/chamomile-guide/,chamomile tea,chamomile tea benefits,related,Search Console,1,1,2,ok
+https://www.example.com/blog/chamomile-guide/,chamomile tea,rooibos,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/chamomile-guide/,chamomile tea,chamomile tea help,related,Search Console,1,1,2,ok
+https://www.example.com/blog/chamomile-guide/,chamomile tea,tea help sleep,related,Search Console,1,1,2,ok
+https://www.example.com/blog/chamomile-guide/,chamomile tea,peppermint,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/green-tea-benefits/,green tea benefits,green tea benefits,main,Search Console,1,2,3,under
+https://www.example.com/blog/green-tea-benefits/,green tea benefits,green tea antioxidants,related,Search Console,1,1,2,ok
+https://www.example.com/blog/green-tea-benefits/,green tea benefits,gyokuro,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/green-tea-benefits/,green tea benefits,temperature,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/green-tea-benefits/,green tea benefits,sencha,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/matcha-latte-recipe/,matcha latte recipe,matcha latte recipe,main,Search Console,1,2,3,under
+https://www.example.com/blog/matcha-latte-recipe/,matcha latte recipe,iced matcha latte,related,Search Console,1,1,2,ok
+https://www.example.com/blog/matcha-latte-recipe/,matcha latte recipe,whisk,related,Cluster pages,2,1,2,ok
+https://www.example.com/blog/matcha-latte-recipe/,matcha latte recipe,grade,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/matcha-latte-recipe/,matcha latte recipe,ceremonial,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/matcha-latte-recipe/,matcha latte recipe,culinary,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-latte-recipe/,matcha latte recipe,bamboo,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/gaiwan-how-to-use/,gaiwan,gaiwan,main,Search Console,2,2,3,ok
+https://www.example.com/blog/gaiwan-how-to-use/,gaiwan,teapot,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/gaiwan-how-to-use/,gaiwan,yixing,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/gaiwan-how-to-use/,gaiwan,kyusu,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/peppermint-tea/,peppermint tea,peppermint tea,main,Search Console,2,2,3,ok
+https://www.example.com/blog/peppermint-tea/,peppermint tea,peppermint tea benefits,related,Search Console,1,1,2,ok
+https://www.example.com/blog/peppermint-tea/,peppermint tea,rooibos,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/peppermint-tea/,peppermint tea,chamomile,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,how to make matcha,main,Search Console,2,2,3,ok
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,whisk,related,Search Console + Cluster pages,5,1,2,over
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,home,related,Search Console,1,1,2,ok
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,grade,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,latte,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,ceremonial,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,culinary,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,recipe,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,matcha whisk,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/how-to-make-matcha/,how to make matcha,bamboo whisk,related,Cluster pages,2,1,2,ok
+https://www.example.com/blog/sencha-guide/,sencha tea,sencha tea,main,Search Console,1,2,3,under
+https://www.example.com/blog/sencha-guide/,sencha tea,sencha green tea,related,Search Console,1,1,2,ok
+https://www.example.com/blog/sencha-guide/,sencha tea,gyokuro,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/sencha-guide/,sencha tea,temperature,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/yixing-teapot-guide/,yixing teapot,yixing teapot,main,Search Console,2,2,3,ok
+https://www.example.com/blog/yixing-teapot-guide/,yixing teapot,yixing clay teapot,related,Search Console,1,1,2,ok
+https://www.example.com/blog/yixing-teapot-guide/,yixing teapot,gaiwan,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/yixing-teapot-guide/,yixing teapot,season yixing teapot,related,Search Console,1,1,2,ok
+https://www.example.com/blog/yixing-teapot-guide/,yixing teapot,warm clay,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/yixing-teapot-guide/,yixing teapot,thick clay holds,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/rooibos-guide/,rooibos tea,rooibos tea,main,Search Console,39,2,3,over
+https://www.example.com/blog/rooibos-guide/,rooibos tea,red bush tea,related,Search Console,1,1,2,ok
+https://www.example.com/blog/rooibos-guide/,rooibos tea,chamomile,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/rooibos-guide/,rooibos tea,peppermint,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/green-tea-brewing-temperature/,green tea brewing temperature,green tea brewing temperature,main,Search Console,1,2,3,under
+https://www.example.com/blog/green-tea-brewing-temperature/,green tea brewing temperature,water temperature,related,Search Console,1,1,2,ok
+https://www.example.com/blog/green-tea-brewing-temperature/,green tea brewing temperature,sencha,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/green-tea-brewing-temperature/,green tea brewing temperature,gyokuro,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/kyusu-teapot-guide/,japanese teapot,japanese teapot,main,Search Console,1,2,3,under
+https://www.example.com/blog/kyusu-teapot-guide/,japanese teapot,kyusu teapot,related,Search Console,1,1,2,ok
+https://www.example.com/blog/kyusu-teapot-guide/,japanese teapot,gaiwan,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/kyusu-teapot-guide/,japanese teapot,yixing teapot,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/caffeine-free-tea/,caffeine free tea,caffeine free tea,main,Search Console,1,2,3,under
+https://www.example.com/blog/caffeine-free-tea/,caffeine free tea,best decaf tea,related,Search Console,1,1,2,ok
+https://www.example.com/blog/caffeine-free-tea/,caffeine free tea,rooibos,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/caffeine-free-tea/,caffeine free tea,chamomile,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/caffeine-free-tea/,caffeine free tea,peppermint,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/tieguanyin-guide/,tieguanyin tea,tieguanyin tea,main,Search Console,1,2,3,under
+https://www.example.com/blog/tieguanyin-guide/,tieguanyin tea,tie guan yin,related,Search Console,1,1,2,ok
+https://www.example.com/blog/tieguanyin-guide/,tieguanyin tea,mountain,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/tieguanyin-guide/,tieguanyin tea,roast,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/tieguanyin-guide/,tieguanyin tea,iron goddess tea,related,Search Console,0,1,2,missing
+https://www.example.com/blog/tieguanyin-guide/,tieguanyin tea,gongfu,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,how much caffeine in matcha,main,Search Console,1,2,3,under
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,coffee caffeine,related,Search Console,1,1,2,ok
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,whisk,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,ceremonial,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,latte,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,grade,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,recipe,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,culinary,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-caffeine/,how much caffeine in matcha,bamboo,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/gongfu-brewing-oolong/,how to brew oolong tea,how to brew oolong tea,main,Search Console,1,2,3,under
+https://www.example.com/blog/gongfu-brewing-oolong/,how to brew oolong tea,gongfu cha oolong,related,Search Console,1,1,2,ok
+https://www.example.com/blog/gongfu-brewing-oolong/,how to brew oolong tea,mountain,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/gongfu-brewing-oolong/,how to brew oolong tea,tieguanyin,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/gongfu-brewing-oolong/,how to brew oolong tea,roast,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,ceremonial grade matcha,main,Search Console,1,2,3,under
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,culinary,related,Search Console,2,1,2,ok
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,culinary matcha,related,Search Console + Cluster pages,1,1,2,ok
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,whisk,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,latte,related,Cluster pages,2,1,2,ok
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,recipe,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,culinary grade matcha,related,Search Console,1,1,2,ok
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,bamboo,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,ceremonial matcha,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/ceremonial-vs-culinary-matcha/,ceremonial grade matcha,read ceremonial,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-whisk-guide/,matcha whisk,matcha whisk,main,Search Console,1,2,3,under
+https://www.example.com/blog/matcha-whisk-guide/,matcha whisk,bamboo whisk,related,Search Console + Cluster pages,1,1,2,ok
+https://www.example.com/blog/matcha-whisk-guide/,matcha whisk,grade,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-whisk-guide/,matcha whisk,ceremonial,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-whisk-guide/,matcha whisk,latte,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/matcha-whisk-guide/,matcha whisk,chasen,related,Search Console,1,1,2,ok
+https://www.example.com/blog/matcha-whisk-guide/,matcha whisk,culinary,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/matcha-whisk-guide/,matcha whisk,recipe,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/tea-kettle-temperature/,tea kettle with temperature control,tea kettle with temperature control,main,Search Console,1,2,3,under
+https://www.example.com/blog/tea-kettle-temperature/,tea kettle with temperature control,variable temperature kettle,related,Search Console,1,1,2,ok
+https://www.example.com/blog/tea-kettle-temperature/,tea kettle with temperature control,teapot,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/tea-kettle-temperature/,tea kettle with temperature control,gaiwan,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/tea-kettle-temperature/,tea kettle with temperature control,yixing,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/tea-kettle-temperature/,tea kettle with temperature control,kyusu,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/gyokuro-guide/,gyokuro tea,gyokuro tea,main,Search Console,1,2,3,under
+https://www.example.com/blog/gyokuro-guide/,gyokuro tea,sencha,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/gyokuro-guide/,gyokuro tea,temperature,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/roasted-oolong/,roasted oolong tea,roasted oolong tea,main,Search Console,1,2,3,under
+https://www.example.com/blog/roasted-oolong/,roasted oolong tea,dark roast oolong,related,Search Console,1,1,2,ok
+https://www.example.com/blog/roasted-oolong/,roasted oolong tea,gongfu,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/roasted-oolong/,roasted oolong tea,mountain,related,Cluster pages,2,1,2,ok
+https://www.example.com/blog/roasted-oolong/,roasted oolong tea,tieguanyin,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/oolong-vs-green-tea/,oolong vs green tea,oolong vs green tea,main,Search Console,1,2,3,under
+https://www.example.com/blog/oolong-vs-green-tea/,oolong vs green tea,oolong healthier,related,Search Console,1,1,2,ok
+https://www.example.com/blog/oolong-vs-green-tea/,oolong vs green tea,gongfu,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/oolong-vs-green-tea/,oolong vs green tea,mountain,related,Cluster pages,1,1,2,ok
+https://www.example.com/blog/oolong-vs-green-tea/,oolong vs green tea,tieguanyin,related,Cluster pages,0,1,2,missing
+https://www.example.com/blog/oolong-vs-green-tea/,oolong vs green tea,roast,related,Cluster pages,0,1,2,missing
+https://www.example.com/,loose leaf tea online,loose leaf tea online,main,Search Console,1,2,3,under
+https://www.example.com/shop/starter-teaware-set/,tea starter set,tea starter set,main,Search Console,1,2,3,under
+https://www.example.com/shop/starter-teaware-set/,tea starter set,cups set,related,Search Console,1,1,2,ok
+https://www.example.com/shop/starter-teaware-set/,tea starter set,teapot,related,Cluster pages,1,1,2,ok
+https://www.example.com/shop/starter-teaware-set/,tea starter set,gaiwan,related,Cluster pages,1,1,2,ok
+https://www.example.com/shop/starter-teaware-set/,tea starter set,yixing,related,Cluster pages,0,1,2,missing
+https://www.example.com/shop/starter-teaware-set/,tea starter set,kyusu,related,Cluster pages,0,1,2,missing
+https://www.example.com/shop/starter-teaware-set/,tea starter set,yixing teapot,related,Cluster pages,0,1,2,missing
+https://www.example.com/faq/,how to store loose leaf tea,how to store loose leaf tea,main,Search Console,1,2,3,under
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,buy ceremonial matcha,main,Search Console,1,2,3,under
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,whisk,related,Cluster pages,2,1,2,ok
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,grade,related,Cluster pages,2,1,2,ok
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,latte,related,Cluster pages,1,1,2,ok
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,recipe,related,Cluster pages,0,1,2,missing
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,bamboo,related,Cluster pages,0,1,2,missing
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,ceremonial grade,related,Cluster pages,1,1,2,ok
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,ceremonial grade matcha,related,Cluster pages,1,1,2,ok
+https://www.example.com/shop/ceremonial-matcha-50g/,buy ceremonial matcha,50g tin,related,Cluster pages,1,1,2,ok

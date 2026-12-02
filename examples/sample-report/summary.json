@@ -1,0 +1,555 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-12-01",
+  "exit_code": 0,
+  "reason": "",
+  "counts": {
+    "gsc_rows": 148,
+    "gsc_pages": 34,
+    "crawled_pages": 33,
+    "indexable_pages": 32,
+    "matched_pages": 33,
+    "queries": 76,
+    "queries_with_more_than_one_page": 2,
+    "brand_queries_ignored": 7,
+    "targets": 30,
+    "suggestions": 16,
+    "clusters": 5,
+    "orphans": 1,
+    "needs_new_sentence": 2
+  },
+  "match_rate": 0.9706,
+  "dropped_pages": {
+    "noindex": 1,
+    "non_200": 0,
+    "excluded": 0
+  },
+  "unmatched_gsc_pages": [
+    {
+      "url": "https://www.example.com/blog/deleted-post/",
+      "impressions": 2000
+    }
+  ],
+  "options": {
+    "brand": "tealark",
+    "exclude": "",
+    "hub": [],
+    "min_position": 4.0,
+    "max_position": 20.0,
+    "min_impressions": 50,
+    "max_new_per_source": 3,
+    "max_new_per_target": 8,
+    "max_targets": 50,
+    "cluster_threshold": 0.22
+  },
+  "pagerank_sum_before": 1.0,
+  "pagerank_sum_after": 1.0,
+  "targets": [
+    {
+      "url": "https://www.example.com/green-tea/",
+      "main_keyword": "green tea",
+      "opportunity": 15375.2,
+      "new_links": 0,
+      "pagerank_before": 0.0710028088469374,
+      "pagerank_after": 0.0639081638599152,
+      "rank_before": 4,
+      "rank_after": 5
+    },
+    {
+      "url": "https://www.example.com/herbal-tea/",
+      "main_keyword": "herbal tea",
+      "opportunity": 8549.6,
+      "new_links": 0,
+      "pagerank_before": 0.07254513023269774,
+      "pagerank_after": 0.06851803469283851,
+      "rank_before": 3,
+      "rank_after": 2
+    },
+    {
+      "url": "https://www.example.com/oolong-tea/",
+      "main_keyword": "oolong tea",
+      "opportunity": 7683.5,
+      "new_links": 0,
+      "pagerank_before": 0.06808475894281915,
+      "pagerank_after": 0.0634684387744839,
+      "rank_before": 6,
+      "rank_after": 6
+    },
+    {
+      "url": "https://www.example.com/teaware/",
+      "main_keyword": "teaware",
+      "opportunity": 7592.0,
+      "new_links": 1,
+      "pagerank_before": 0.06859292664453409,
+      "pagerank_after": 0.06796163250340859,
+      "rank_before": 5,
+      "rank_after": 3
+    },
+    {
+      "url": "https://www.example.com/matcha/",
+      "main_keyword": "matcha powder",
+      "opportunity": 6904.3,
+      "new_links": 0,
+      "pagerank_before": 0.07353060292274706,
+      "pagerank_after": 0.06782034833576685,
+      "rank_before": 2,
+      "rank_after": 4
+    },
+    {
+      "url": "https://www.example.com/blog/chamomile-guide/",
+      "main_keyword": "chamomile tea",
+      "opportunity": 5884.6,
+      "new_links": 0,
+      "pagerank_before": 0.018092578412563714,
+      "pagerank_after": 0.015087558837305847,
+      "rank_before": 17,
+      "rank_after": 28
+    },
+    {
+      "url": "https://www.example.com/blog/green-tea-benefits/",
+      "main_keyword": "green tea benefits",
+      "opportunity": 5614.1,
+      "new_links": 1,
+      "pagerank_before": 0.015464712057124427,
+      "pagerank_after": 0.01789483538060582,
+      "rank_before": 23,
+      "rank_after": 24
+    },
+    {
+      "url": "https://www.example.com/blog/matcha-latte-recipe/",
+      "main_keyword": "matcha latte recipe",
+      "opportunity": 4281.5,
+      "new_links": 1,
+      "pagerank_before": 0.012911317432149343,
+      "pagerank_after": 0.015971189825906708,
+      "rank_before": 30,
+      "rank_after": 25
+    },
+    {
+      "url": "https://www.example.com/blog/gaiwan-how-to-use/",
+      "main_keyword": "gaiwan",
+      "opportunity": 3976.3,
+      "new_links": 0,
+      "pagerank_before": 0.02066471160780245,
+      "pagerank_after": 0.020262529875302034,
+      "rank_before": 14,
+      "rank_after": 15
+    },
+    {
+      "url": "https://www.example.com/blog/peppermint-tea/",
+      "main_keyword": "peppermint tea",
+      "opportunity": 3916.1,
+      "new_links": 1,
+      "pagerank_before": 0.004687500000000001,
+      "pagerank_after": 0.015087558837305847,
+      "rank_before": 32,
+      "rank_after": 29
+    },
+    {
+      "url": "https://www.example.com/blog/how-to-make-matcha/",
+      "main_keyword": "how to make matcha",
+      "opportunity": 3903.3,
+      "new_links": 0,
+      "pagerank_before": 0.020167779837303335,
+      "pagerank_after": 0.020015516148738404,
+      "rank_before": 15,
+      "rank_after": 16
+    },
+    {
+      "url": "https://www.example.com/blog/sencha-guide/",
+      "main_keyword": "sencha tea",
+      "opportunity": 3742.2,
+      "new_links": 1,
+      "pagerank_before": 0.02367105099789648,
+      "pagerank_after": 0.024281594106002675,
+      "rank_before": 11,
+      "rank_after": 11
+    },
+    {
+      "url": "https://www.example.com/blog/yixing-teapot-guide/",
+      "main_keyword": "yixing teapot",
+      "opportunity": 3707.3,
+      "new_links": 0,
+      "pagerank_before": 0.015098926365688211,
+      "pagerank_after": 0.013440134489075347,
+      "rank_before": 26,
+      "rank_after": 31
+    },
+    {
+      "url": "https://www.example.com/blog/rooibos-guide/",
+      "main_keyword": "rooibos tea",
+      "opportunity": 3507.2,
+      "new_links": 0,
+      "pagerank_before": 0.022364437204419035,
+      "pagerank_after": 0.01975098611429129,
+      "rank_before": 12,
+      "rank_after": 18
+    },
+    {
+      "url": "https://www.example.com/blog/green-tea-brewing-temperature/",
+      "main_keyword": "green tea brewing temperature",
+      "opportunity": 3439.7,
+      "new_links": 2,
+      "pagerank_before": 0.015464712057124427,
+      "pagerank_after": 0.022362371996276532,
+      "rank_before": 24,
+      "rank_after": 14
+    },
+    {
+      "url": "https://www.example.com/blog/kyusu-teapot-guide/",
+      "main_keyword": "japanese teapot",
+      "opportunity": 2917.3,
+      "new_links": 0,
+      "pagerank_before": 0.01788894536804364,
+      "pagerank_after": 0.015923637601187098,
+      "rank_before": 18,
+      "rank_after": 26
+    },
+    {
+      "url": "https://www.example.com/blog/caffeine-free-tea/",
+      "main_keyword": "caffeine free tea",
+      "opportunity": 2886.2,
+      "new_links": 1,
+      "pagerank_before": 0.018092578412563714,
+      "pagerank_after": 0.01975098611429129,
+      "rank_before": 16,
+      "rank_after": 17
+    },
+    {
+      "url": "https://www.example.com/blog/tieguanyin-guide/",
+      "main_keyword": "tieguanyin tea",
+      "opportunity": 2658.1,
+      "new_links": 1,
+      "pagerank_before": 0.021053060310716215,
+      "pagerank_after": 0.023856927259911592,
+      "rank_before": 13,
+      "rank_after": 12
+    },
+    {
+      "url": "https://www.example.com/blog/matcha-caffeine/",
+      "main_keyword": "how much caffeine in matcha",
+      "opportunity": 2324.9,
+      "new_links": 1,
+      "pagerank_before": 0.01595982293696238,
+      "pagerank_after": 0.018153825828160615,
+      "rank_before": 22,
+      "rank_after": 23
+    },
+    {
+      "url": "https://www.example.com/blog/gongfu-brewing-oolong/",
+      "main_keyword": "how to brew oolong tea",
+      "opportunity": 2307.9,
+      "new_links": 2,
+      "pagerank_before": 0.01502179376810648,
+      "pagerank_after": 0.02348106407168083,
+      "rank_before": 28,
+      "rank_after": 13
+    },
+    {
+      "url": "https://www.example.com/blog/ceremonial-vs-culinary-matcha/",
+      "main_keyword": "ceremonial grade matcha",
+      "opportunity": 2060.1,
+      "new_links": 1,
+      "pagerank_before": 0.016687903257212124,
+      "pagerank_after": 0.01839724024185617,
+      "rank_before": 20,
+      "rank_after": 21
+    },
+    {
+      "url": "https://www.example.com/blog/matcha-whisk-guide/",
+      "main_keyword": "matcha whisk",
+      "opportunity": 2025.5,
+      "new_links": 1,
+      "pagerank_before": 0.017673154338179297,
+      "pagerank_after": 0.01839538828162469,
+      "rank_before": 19,
+      "rank_after": 22
+    },
+    {
+      "url": "https://www.example.com/blog/tea-kettle-temperature/",
+      "main_keyword": "tea kettle with temperature control",
+      "opportunity": 1778.4,
+      "new_links": 1,
+      "pagerank_before": 0.008338890346821046,
+      "pagerank_after": 0.018720138988196196,
+      "rank_before": 31,
+      "rank_after": 20
+    },
+    {
+      "url": "https://www.example.com/blog/gyokuro-guide/",
+      "main_keyword": "gyokuro tea",
+      "opportunity": 1739.0,
+      "new_links": 1,
+      "pagerank_before": 0.015464712057124427,
+      "pagerank_after": 0.01887466260236185,
+      "rank_before": 25,
+      "rank_after": 19
+    },
+    {
+      "url": "https://www.example.com/blog/roasted-oolong/",
+      "main_keyword": "roasted oolong tea",
+      "opportunity": 1469.1,
+      "new_links": 0,
+      "pagerank_before": 0.025544187709876532,
+      "pagerank_after": 0.025714630487623312,
+      "rank_before": 10,
+      "rank_after": 10
+    },
+    {
+      "url": "https://www.example.com/blog/oolong-vs-green-tea/",
+      "main_keyword": "oolong vs green tea",
+      "opportunity": 1464.0,
+      "new_links": 0,
+      "pagerank_before": 0.01502179376810648,
+      "pagerank_after": 0.014321102313984162,
+      "rank_before": 29,
+      "rank_after": 30
+    },
+    {
+      "url": "https://www.example.com/",
+      "main_keyword": "loose leaf tea online",
+      "opportunity": 759.2,
+      "new_links": 0,
+      "pagerank_before": 0.07663337321335482,
+      "pagerank_after": 0.07066840187208297,
+      "rank_before": 1,
+      "rank_after": 1
+    },
+    {
+      "url": "https://www.example.com/shop/starter-teaware-set/",
+      "main_keyword": "tea starter set",
+      "opportunity": 725.0,
+      "new_links": 0,
+      "pagerank_before": 0.015098926365688211,
+      "pagerank_after": 0.013440134489075347,
+      "rank_before": 27,
+      "rank_after": 32
+    },
+    {
+      "url": "https://www.example.com/faq/",
+      "main_keyword": "how to store loose leaf tea",
+      "opportunity": 420.0,
+      "new_links": 0,
+      "pagerank_before": 0.047785814722974045,
+      "pagerank_after": 0.04394160163219675,
+      "rank_before": 9,
+      "rank_after": 9
+    },
+    {
+      "url": "https://www.example.com/shop/ceremonial-matcha-50g/",
+      "main_keyword": "buy ceremonial matcha",
+      "opportunity": 400.0,
+      "new_links": 0,
+      "pagerank_before": 0.01599495172967767,
+      "pagerank_after": 0.015672160582243685,
+      "rank_before": 21,
+      "rank_after": 27
+    }
+  ],
+  "clusters": [
+    {
+      "id": 1,
+      "name": "gyokuro sencha",
+      "hub": "https://www.example.com/green-tea/",
+      "pages": [
+        "https://www.example.com/blog/green-tea-benefits/",
+        "https://www.example.com/blog/green-tea-brewing-temperature/",
+        "https://www.example.com/blog/gyokuro-guide/",
+        "https://www.example.com/blog/sencha-guide/",
+        "https://www.example.com/green-tea/"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "matcha powder",
+      "hub": "https://www.example.com/matcha/",
+      "pages": [
+        "https://www.example.com/blog/ceremonial-vs-culinary-matcha/",
+        "https://www.example.com/blog/how-to-make-matcha/",
+        "https://www.example.com/blog/matcha-caffeine/",
+        "https://www.example.com/blog/matcha-latte-recipe/",
+        "https://www.example.com/blog/matcha-whisk-guide/",
+        "https://www.example.com/matcha/",
+        "https://www.example.com/shop/ceremonial-matcha-50g/"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "herbal herbs",
+      "hub": "https://www.example.com/herbal-tea/",
+      "pages": [
+        "https://www.example.com/blog/caffeine-free-tea/",
+        "https://www.example.com/blog/chamomile-guide/",
+        "https://www.example.com/blog/peppermint-tea/",
+        "https://www.example.com/blog/rooibos-guide/",
+        "https://www.example.com/herbal-tea/"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "teapot teaware",
+      "hub": "https://www.example.com/teaware/",
+      "pages": [
+        "https://www.example.com/blog/gaiwan-how-to-use/",
+        "https://www.example.com/blog/kyusu-teapot-guide/",
+        "https://www.example.com/blog/tea-kettle-temperature/",
+        "https://www.example.com/blog/yixing-teapot-guide/",
+        "https://www.example.com/shop/starter-teaware-set/",
+        "https://www.example.com/teaware/"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "oolong roasted",
+      "hub": "https://www.example.com/oolong-tea/",
+      "pages": [
+        "https://www.example.com/blog/gongfu-brewing-oolong/",
+        "https://www.example.com/blog/oolong-vs-green-tea/",
+        "https://www.example.com/blog/roasted-oolong/",
+        "https://www.example.com/blog/tieguanyin-guide/",
+        "https://www.example.com/oolong-tea/"
+      ]
+    }
+  ],
+  "orphans": [
+    "https://www.example.com/blog/peppermint-tea/"
+  ],
+  "body_inlinks": {
+    "https://www.example.com/": [
+      "https://www.example.com/about/",
+      "https://www.example.com/shipping/"
+    ],
+    "https://www.example.com/about/": [
+      "https://www.example.com/",
+      "https://www.example.com/shipping/"
+    ],
+    "https://www.example.com/blog/caffeine-free-tea/": [
+      "https://www.example.com/herbal-tea/"
+    ],
+    "https://www.example.com/blog/ceremonial-vs-culinary-matcha/": [
+      "https://www.example.com/matcha/",
+      "https://www.example.com/shop/ceremonial-matcha-50g/"
+    ],
+    "https://www.example.com/blog/chamomile-guide/": [
+      "https://www.example.com/herbal-tea/"
+    ],
+    "https://www.example.com/blog/gaiwan-how-to-use/": [
+      "https://www.example.com/blog/gongfu-brewing-oolong/",
+      "https://www.example.com/blog/yixing-teapot-guide/",
+      "https://www.example.com/teaware/"
+    ],
+    "https://www.example.com/blog/gongfu-brewing-oolong/": [
+      "https://www.example.com/oolong-tea/"
+    ],
+    "https://www.example.com/blog/green-tea-benefits/": [
+      "https://www.example.com/green-tea/"
+    ],
+    "https://www.example.com/blog/green-tea-brewing-temperature/": [
+      "https://www.example.com/green-tea/"
+    ],
+    "https://www.example.com/blog/gyokuro-guide/": [
+      "https://www.example.com/green-tea/"
+    ],
+    "https://www.example.com/blog/how-to-make-matcha/": [
+      "https://www.example.com/blog/ceremonial-vs-culinary-matcha/",
+      "https://www.example.com/blog/matcha-whisk-guide/",
+      "https://www.example.com/matcha/"
+    ],
+    "https://www.example.com/blog/kyusu-teapot-guide/": [
+      "https://www.example.com/blog/yixing-teapot-guide/",
+      "https://www.example.com/teaware/"
+    ],
+    "https://www.example.com/blog/matcha-caffeine/": [
+      "https://www.example.com/blog/matcha-latte-recipe/",
+      "https://www.example.com/matcha/"
+    ],
+    "https://www.example.com/blog/matcha-latte-recipe/": [
+      "https://www.example.com/matcha/"
+    ],
+    "https://www.example.com/blog/matcha-whisk-guide/": [
+      "https://www.example.com/blog/how-to-make-matcha/",
+      "https://www.example.com/matcha/"
+    ],
+    "https://www.example.com/blog/oolong-vs-green-tea/": [
+      "https://www.example.com/oolong-tea/"
+    ],
+    "https://www.example.com/blog/peppermint-tea/": [],
+    "https://www.example.com/blog/roasted-oolong/": [
+      "https://www.example.com/blog/gongfu-brewing-oolong/",
+      "https://www.example.com/blog/oolong-vs-green-tea/",
+      "https://www.example.com/blog/tieguanyin-guide/",
+      "https://www.example.com/oolong-tea/"
+    ],
+    "https://www.example.com/blog/rooibos-guide/": [
+      "https://www.example.com/blog/caffeine-free-tea/",
+      "https://www.example.com/herbal-tea/"
+    ],
+    "https://www.example.com/blog/sencha-guide/": [
+      "https://www.example.com/blog/kyusu-teapot-guide/",
+      "https://www.example.com/blog/oolong-vs-green-tea/",
+      "https://www.example.com/green-tea/"
+    ],
+    "https://www.example.com/blog/tea-kettle-temperature/": [
+      "https://www.example.com/blog/green-tea-brewing-temperature/"
+    ],
+    "https://www.example.com/blog/tieguanyin-guide/": [
+      "https://www.example.com/blog/roasted-oolong/",
+      "https://www.example.com/oolong-tea/"
+    ],
+    "https://www.example.com/blog/yixing-teapot-guide/": [
+      "https://www.example.com/teaware/"
+    ],
+    "https://www.example.com/faq/": [
+      "https://www.example.com/blog/matcha-caffeine/"
+    ],
+    "https://www.example.com/green-tea/": [
+      "https://www.example.com/",
+      "https://www.example.com/blog/green-tea-benefits/",
+      "https://www.example.com/blog/green-tea-brewing-temperature/",
+      "https://www.example.com/blog/gyokuro-guide/",
+      "https://www.example.com/blog/sencha-guide/"
+    ],
+    "https://www.example.com/herbal-tea/": [
+      "https://www.example.com/",
+      "https://www.example.com/blog/caffeine-free-tea/",
+      "https://www.example.com/blog/chamomile-guide/",
+      "https://www.example.com/blog/green-tea-benefits/",
+      "https://www.example.com/blog/peppermint-tea/",
+      "https://www.example.com/blog/rooibos-guide/"
+    ],
+    "https://www.example.com/matcha/": [
+      "https://www.example.com/",
+      "https://www.example.com/blog/ceremonial-vs-culinary-matcha/",
+      "https://www.example.com/blog/how-to-make-matcha/",
+      "https://www.example.com/blog/matcha-caffeine/",
+      "https://www.example.com/blog/matcha-latte-recipe/",
+      "https://www.example.com/blog/matcha-whisk-guide/",
+      "https://www.example.com/shop/ceremonial-matcha-50g/"
+    ],
+    "https://www.example.com/oolong-tea/": [
+      "https://www.example.com/",
+      "https://www.example.com/blog/gongfu-brewing-oolong/",
+      "https://www.example.com/blog/oolong-vs-green-tea/",
+      "https://www.example.com/blog/roasted-oolong/",
+      "https://www.example.com/blog/tieguanyin-guide/"
+    ],
+    "https://www.example.com/shipping/": [
+      "https://www.example.com/",
+      "https://www.example.com/about/"
+    ],
+    "https://www.example.com/shop/ceremonial-matcha-50g/": [
+      "https://www.example.com/blog/ceremonial-vs-culinary-matcha/",
+      "https://www.example.com/matcha/"
+    ],
+    "https://www.example.com/shop/starter-teaware-set/": [
+      "https://www.example.com/teaware/"
+    ],
+    "https://www.example.com/teaware/": [
+      "https://www.example.com/",
+      "https://www.example.com/blog/gaiwan-how-to-use/",
+      "https://www.example.com/blog/tea-kettle-temperature/",
+      "https://www.example.com/blog/yixing-teapot-guide/",
+      "https://www.example.com/shop/starter-teaware-set/"
+    ]
+  }
+}
