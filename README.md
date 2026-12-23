@@ -129,6 +129,10 @@ Exit codes: 0 ok, 1 no target pages found (the report is still written and says 
 - Matching is English-oriented (the stopword list and the plural handling).
 - The crawler is simple on purpose: one host, polite, no JavaScript, no login.
 
+## Who made this
+
+Built by [Umer Daraz Khan](https://umerdarazkha-debug.github.io/), an SEO and AI search consultant. If you'd like me to check how ChatGPT, Gemini, Perplexity and Google AI Overviews describe your business, see the [AI Search Visibility Audit](https://umerdarazkha-debug.github.io/#audit).
+
 ## License
 
 MIT. See `LICENSE`.
